@@ -40,6 +40,98 @@ button{cursor:pointer}
  background:linear-gradient(145deg,#171717,#0c0c0c);
  overflow:hidden;transition:.2s ease
 }
+ /* BURNING MONTHLY PACKAGE — DESIGN A */
+.package.monthly{
+  z-index:1;
+  overflow:visible;
+  isolation:isolate;
+  border:1px solid #ff9123;
+  background:linear-gradient(155deg,#35100a,#190806,#090606);
+  box-shadow:0 0 13px rgba(255,76,0,.55);
+  animation:monthlyHeat 1.7s ease-in-out infinite alternate;
+}
+
+.package.monthly::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-11px -8px -10px;
+  border-radius:23px;
+  background:
+    radial-gradient(ellipse at 18% 88%,#fff550 0 7%,#ff5b00 17%,transparent 43%),
+    radial-gradient(ellipse at 82% 88%,#ffe046 0 8%,#ff3c00 20%,transparent 45%),
+    radial-gradient(ellipse at 50% 100%,#ffa500 0 12%,#ff2300 36%,transparent 68%);
+  filter:blur(7px);
+  animation:flameDance 1.15s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+.package.monthly::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  border-radius:17px;
+  background:
+    radial-gradient(ellipse at 12% 100%,rgba(255,206,45,.32),transparent 43%),
+    radial-gradient(ellipse at 88% 100%,rgba(255,74,0,.34),transparent 45%);
+  pointer-events:none;
+  animation:fireGlow .9s ease-in-out infinite alternate;
+}
+
+.package.monthly>*{
+  position:relative;
+  z-index:1;
+}
+
+.package.monthly .badge{
+  background:linear-gradient(90deg,#fff06a,#ff8a00,#ff3b00);
+  color:#210700;
+  box-shadow:0 0 13px rgba(255,112,0,.85);
+}
+
+.package.monthly .minutes{
+  color:#fff0bd;
+  text-shadow:0 0 12px rgba(255,117,0,.75);
+}
+
+.package.monthly .label{color:#ffc18b}
+.package.monthly .price{
+  color:#fff;
+  text-shadow:0 0 14px #ff4b00;
+}
+.package.monthly .select-text{color:#ffd1a6}
+
+.package.monthly.selected{
+  border:2px solid #ffe08a;
+  box-shadow:0 0 18px rgba(255,174,0,.8),
+             0 0 38px rgba(255,48,0,.5);
+}
+
+@keyframes flameDance{
+  0%{transform:scale(.96) skewX(-1deg);filter:blur(7px)}
+  50%{transform:scale(1.04) skewX(1.5deg);filter:blur(5px)}
+  100%{transform:scale(.98) skewX(-1deg);filter:blur(8px)}
+}
+
+@keyframes fireGlow{
+  from{opacity:.55}
+  to{opacity:1}
+}
+
+@keyframes monthlyHeat{
+  from{box-shadow:0 0 10px rgba(255,76,0,.48)}
+  to{box-shadow:0 0 17px rgba(255,157,0,.72),
+               0 0 34px rgba(255,35,0,.42)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .package.monthly,
+  .package.monthly::before,
+  .package.monthly::after{
+    animation:none!important;
+  }
+ }
 .package:active{transform:scale(.97)}
 .package.selected{
  border:2px solid #fff;
