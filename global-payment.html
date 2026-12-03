@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Subscription</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08070b;color:white;font-family:Arial,sans-serif}
+.page{min-height:100vh;padding:35px 15px;background:radial-gradient(circle at top,#35103e,#08070b 65%)}
+.wrap{max-width:430px;margin:auto}
+h1{text-align:center;font-size:28px;margin:15px 0 8px}
+.sub{text-align:center;color:#bbaabd;font-size:13px}
+.lock{margin:22px auto 15px;text-align:center;font-size:30px}
+.package{margin-top:25px;padding:25px 18px;border:1px solid #d34bff;border-radius:20px;background:linear-gradient(145deg,#301039,#130b19);box-shadow:0 0 22px #8e20aa66;text-align:center}
+.package h2{margin:0;font-size:22px}
+.price{font-size:38px;font-weight:900;margin:17px 0 5px;color:#ffb5ff}
+.duration{color:#d8b6df;font-size:13px}
+.features{margin:20px 0;text-align:left;line-height:2;font-size:14px}
+label{display:block;margin:20px 0 8px;font-size:13px;font-weight:bold}
+input{width:100%;padding:16px;border:1px solid #62436a;border-radius:12px;background:#100c13;color:white;font-size:16px;outline:none}
+button{width:100%;padding:16px;margin-top:15px;border:0;border-radius:12px;background:#20a943;color:white;font-size:15px;font-weight:900}
+button:disabled{opacity:.55}
+.hint{text-align:center;color:#9c8ba0;font-size:11px;margin-top:9px}
+.status{display:none;margin-top:18px;padding:18px;border:1px solid #4c3554;background:#17101c;border-radius:15px;text-align:center}
+.status h3{margin:5px 0 8px}
+.status p{font-size:13px;color:#c4b4c8;line-height:1.5}
+.error{color:#ff7c7c}
+.back{display:block;text-align:center;margin-top:24px;color:#dca9ef;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+
+<div class="lock">🔒</div>
+<h1>GLOBAL SUBSCRIPTION</h1>
+<div class="sub">Continue your Global Photos experience</div>
+
+<div class="package">
+<h2>3 DAYS ACTIVE</h2>
+<div class="price">KSh 199</div>
+<div class="duration">Subscription valid for 3 days</div>
+<div class="features">
+  ✓ Global Photos access<br>
+  ✓ Subscription access<br>
+  ✓ Secure M-PESA payment
+</div>
+</div>
+
+<label for="phone">Safaricom M-PESA Number</label>
+<input id="phone" type="tel" inputmode="numeric"
+maxlength="13" placeholder="01XXXXXXXX or 07XXXXXXXX">
+
+<div class="hint">
+Accepted: 01XXXXXXXX, 07XXXXXXXX, 2541XXXXXXXX or 2547XXXXXXXX
+</div>
+
+<button id="payButton" onclick="startPayment()">
+PAY KSh 199 WITH M-PESA
+</button>
+
+<div class="status" id="status">
+<div id="spinner">⏳</div>
+<h3 id="statusTitle">Sending payment prompt</h3>
+<p id="statusText">Please wait...</p>
+</div>
+
+<div class="status" id="errorBox">
+<h3 class="error">Payment not confirmed</h3>
+<p id="errorText">Please try again.</p>
+<button onclick="resetPayment()">TRY AGAIN</button>
+</div>
+
+<a class="back" href="global-photos.html">← Back to Global Photos</a>
+</div>
+</div>
+
+<script>
+const phoneInput=document.getElementById("phone");
+const payButton=document.getElementById("payButton");
+const statusBox=document.getElementById("status");
+const errorBox=document.getElementById("errorBox");
+
+let transactionId="";
+let reference="";
+let timer=null;
+let attempts=0;
+let checking=false;
+
+function normalizePhone(value){
+  const p=String(value||"").replace(/\D/g,"");
+
+  if(/^01\d{8}$/.test(p)||/^07\d{8}$/.test(p)){
+    return "254"+p.substring(1);
+  }
+  if(/^2541\d{8}$/.test(p)||/^2547\d{8}$/.test(p)){
+    return p;
+  }
+  if(/^1\d{8}$/.test(p)||/^7\d{8}$/.test(p)){
+    return "254"+p;
+  }
+  return "";
+}
+
+function makeReference(){
+  return "GLOBAL"+Date.now().toString().slice(-10)+
+    Math.floor(1000+Math.random()*9000);
+}
+
+function showError(message){
+  stopChecking();
+  statusBox.style.display="none";
+  errorBox.style.display="block";
+  document.getElementById("errorText").textContent=message;
+  payButton.disabled=false;
+  payButton.textContent="PAY KSh 199 WITH M-PESA";
+}
+
+async function startPayment(){
+  if(payButton.disabled)return;
+
+  const phone=normalizePhone(phoneInput.value);
+
+  if(!phone){
+    phoneInput.focus();
+    alert("Enter a valid M-PESA number starting with 01 or 07.");
+    return;
+  }
+
+  reference=makeReference();
+  transactionId="";
+  attempts=0;
+
+  payButton.disabled=true;
+  payButton.textContent="SENDING PROMPT...";
+  errorBox.style.display="none";
+  statusBox.style.display="block";
+
+  document.getElementById("spinner").style.display="block";
+  document.getElementById("statusTitle").textContent="Sending payment prompt";
+  document.getElementById("statusText").textContent=
+    "Check your phone for the M-PESA prompt.";
+
+  try{
+    const response=await fetch("/api/stk-push",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        phone:phone,
+        amount:199,
+        reference:reference
+      })
+    });
+
+    const data=await response.json().catch(()=>({}));
+
+    if(!response.ok||data.success!==true||
+       !(data.transaction_id||data.transaction_request_id||data.paymentId)){
+      showError(data.message||"Unable to send M-PESA prompt.");
+      return;
+    }
+
+    transactionId=String(
+      data.transaction_id||data.transaction_request_id||data.paymentId
+    );
+
+    document.getElementById("statusTitle").textContent="Check your phone";
+    document.getElementById("statusText").textContent=
+      "Enter your M-PESA PIN to complete the KSh 199 payment.";
+
+    startChecking();
+
+  }catch(error){
+    console.error(error);
+    showError("Unable to connect to the payment service. Try again.");
+  }
+}
+
+function startChecking(){
+  stopChecking();
+  attempts=0;
+  checkPayment();
+  timer=setInterval(checkPayment,3000);
+}
+
+function stopChecking(){
+  if(timer){
+    clearInterval(timer);
+    timer=null;
+  }
+}
+
+async function checkPayment(){
+  if(!transactionId||checking)return;
+  checking=true;
+  attempts++;
+
+  if(attempts>40){
+    checking=false;
+    showError("Payment confirmation timed out. Check your M-PESA message and try again.");
+    return;
+  }
+
+  try{
+    const response=await fetch("/api/payment-status",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        transaction_id:transactionId,
+        transaction_request_id:transactionId,
+        reference:reference
+      })
+    });
+
+    const data=await response.json().catch(()=>({}));
+
+    if(data.success===true&&data.paid===true){
+      stopChecking();
+      checking=false;
+      paymentSuccess();
+      return;
+    }
+
+    const state=String(data.status||"").toLowerCase();
+
+    if(["failed","cancelled","canceled","rejected"].includes(state)){
+      checking=false;
+      showError(data.message||"M-PESA payment was not completed.");
+      return;
+    }
+
+    document.getElementById("statusTitle").textContent="Waiting for payment";
+    document.getElementById("statusText").textContent=
+      "Complete the M-PESA prompt. We are checking your payment.";
+
+  }catch(error){
+    console.log("Payment status check:",error);
+  }
+
+  checking=false;
+}
+
+function paymentSuccess(){
+  document.getElementById("spinner").style.display="none";
+  document.getElementById("statusTitle").textContent="Payment confirmed!";
+  document.getElementById("statusText").textContent=
+    "Your payment has been verified. Returning to Global Photos.";
+
+  payButton.textContent="PAYMENT SUCCESSFUL";
+
+  localStorage.setItem("globalSubscriptionActive","yes");
+  localStorage.setItem("globalSubscriptionStarted",String(Date.now()));
+
+  setTimeout(()=>{
+    location.href="global-photos.html";
+  },2500);
+}
+
+function resetPayment(){
+  stopChecking();
+  transactionId="";
+  reference="";
+  attempts=0;
+  checking=false;
+  statusBox.style.display="none";
+  errorBox.style.display="none";
+  payButton.disabled=false;
+  payButton.textContent="PAY KSh 199 WITH M-PESA";
+  phoneInput.value="";
+  phoneInput.focus();
+}
+</script>
+</body>
+</html>
