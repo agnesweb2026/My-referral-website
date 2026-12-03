@@ -1732,13 +1732,12 @@ async function requestWithdrawal(){
         )
         .value
     );
-
-
+  
   if(
-    !/^07\d{8}$/.test(
-      phone
-    )
-  ){
+  !/^0[17]\d{8}$/.test(
+    phone
+  )
+){
 
     message.textContent =
       "Enter a valid M-PESA number.";
