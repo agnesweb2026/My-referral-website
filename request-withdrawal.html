@@ -1200,13 +1200,11 @@ timeStyle:"short"
 );
 
  }
- function validatePhone(
-phone
-){
-
-return /^07\d{8}$/.test(
-String(phone).trim()
-);
+ function validatePhone(phone){
+  return /^0[17]\d{8}$/.test(
+    String(phone).trim()
+  );
+ }
 
 }
 
