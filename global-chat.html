@@ -20,25 +20,24 @@ h3{margin:0 0 5px;font-size:16px}
 footer{position:fixed;bottom:0;left:0;width:100%;display:flex;gap:8px;padding:11px;background:#160d1c;border-top:1px solid #48234e}
 input{flex:1;min-width:0;padding:13px 16px;border-radius:25px;border:1px solid #604168;background:#24182b;color:white;font-size:14px;outline:none}
 button{border:0;border-radius:25px;background:#b52bdb;color:white;padding:0 19px;font-weight:bold}
-button:disabled{opacity:.5}
 #blocked{display:none;position:fixed;inset:0;background:#050407;z-index:10;align-items:center;justify-content:center;text-align:center;font-size:25px;font-weight:bold;color:#ff315e}
 </style>
 </head>
 <body>
 
 <header>
-  <img id="profileImage" src="" alt="Profile">
-  <div>
-    <h3 id="profileName">Profile</h3>
-    <div class="status">● Online</div>
-  </div>
+<img id="profileImage" src="" alt="Profile">
+<div>
+<h3 id="profileName">Profile</h3>
+<div class="status">● Online</div>
+</div>
 </header>
 
 <div id="messages"></div>
 
 <footer>
-  <input id="messageInput" placeholder="Message..." maxlength="300">
-  <button id="sendButton">SEND</button>
+<input id="messageInput" placeholder="Message..." maxlength="300">
+<button id="sendButton">SEND</button>
 </footer>
 
 <div id="blocked">NO SUBSCRIPTION DONE</div>
@@ -46,14 +45,12 @@ button:disabled{opacity:.5}
 <script>
 const params=new URLSearchParams(location.search);
 const name=params.get("name")||"Profile";
-const country=params.get("country")||"";
-const flag=params.get("flag")||"";
 const image=params.get("image")||"";
 
 document.getElementById("profileName").textContent=name;
 
 if(image && image.startsWith("https://randomuser.me/")){
-  document.getElementById("profileImage").src=image;
+ document.getElementById("profileImage").src=image;
 }
 
 const messages=document.getElementById("messages");
@@ -64,59 +61,78 @@ const visitorKey="globalDemoReplyUsed";
 let sent=false;
 let locked=false;
 
+function subscriptionActive(){
+ const active=localStorage.getItem("globalSubscriptionActive")==="yes";
+ const started=Number(localStorage.getItem("globalSubscriptionStarted")||0);
+ const threeDays=3*24*60*60*1000;
+
+ if(active && started && Date.now()-started<threeDays){
+   return true;
+ }
+
+ if(active){
+   localStorage.removeItem("globalSubscriptionActive");
+   localStorage.removeItem("globalSubscriptionStarted");
+ }
+ return false;
+}
+
 function addMessage(text,type){
-  const bubble=document.createElement("div");
-  bubble.className="msg "+type;
+ const bubble=document.createElement("div");
+ bubble.className="msg "+type;
 
-  const content=document.createElement("div");
-  content.textContent=text;
+ const content=document.createElement("div");
+ content.textContent=text;
 
-  const time=document.createElement("div");
-  time.className="time";
-  time.textContent=new Date().toLocaleTimeString([],{
-    hour:"2-digit",minute:"2-digit"
-  });
+ const time=document.createElement("div");
+ time.className="time";
+ time.textContent=new Date().toLocaleTimeString([],{
+  hour:"2-digit",minute:"2-digit"
+ });
 
-  bubble.appendChild(content);
-  bubble.appendChild(time);
-  messages.appendChild(bubble);
-  messages.scrollTop=messages.scrollHeight;
+ bubble.appendChild(content);
+ bubble.appendChild(time);
+ messages.appendChild(bubble);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function requireSubscription(){
+ locked=true;
+ document.getElementById("blocked").style.display="flex";
+ setTimeout(()=>{
+  location.href="global-payment.html";
+ },2000);
 }
 
 function sendMessage(){
-  const text=input.value.trim();
-  if(!text || locked)return;
+ const text=input.value.trim();
+ if(!text || locked)return;
 
-  if(sent || localStorage.getItem(visitorKey)==="yes"){
-    locked=true;
-    input.disabled=true;
-    button.disabled=true;
+ const paid=subscriptionActive();
 
-    document.getElementById("blocked").style.display="flex";
+ if(!paid && (sent || localStorage.getItem(visitorKey)==="yes")){
+  requireSubscription();
+  return;
+ }
 
-    setTimeout(()=>{
-      location.href="global-payment.html";
-    },2000);
-    return;
-  }
+ addMessage(text,"me");
+ input.value="";
 
-  addMessage(text,"me");
-  input.value="";
+ if(!paid){
   sent=true;
   localStorage.setItem(visitorKey,"yes");
 
   setTimeout(()=>{
-    addMessage("Hey 😊 How are you doing today?","them");
+   addMessage("Hey 😊 How are you doing today?","them");
   },1200);
+ }
 }
 
 button.addEventListener("click",sendMessage);
 
 input.addEventListener("keydown",event=>{
-  if(event.key==="Enter")sendMessage();
+ if(event.key==="Enter")sendMessage();
 });
 </script>
-
 </body>
-  </html>
-  
+</html>
