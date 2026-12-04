@@ -395,6 +395,34 @@ messageInput.addEventListener("keydown",event=>{
     sendMessage();
   }
 });
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+  while (node = walker.nextNode()) {
+    node.textContent = node.textContent.replace(/\bphotos?\b/gi, "");
+  }
+
+  document.querySelectorAll("[alt], [title], [placeholder]").forEach(el => {
+    ["alt", "title", "placeholder"].forEach(attr => {
+      if (el.hasAttribute(attr)) {
+        el.setAttribute(
+          attr,
+          el.getAttribute(attr).replace(/\bphotos?\b/gi, "")
+        );
+      }
+    });
+  });
+
+  document.title = document.title.replace(/\bphotos?\b/gi, "");
+});
+
+  
 </script>
 
 </body>
