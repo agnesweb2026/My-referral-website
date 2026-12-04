@@ -13,27 +13,20 @@ body{
   background:radial-gradient(circle at top,#351044,#130b20 42%,#08060d 85%);
   color:white;font-family:Arial,sans-serif;min-height:100vh
 }
-
-/* WELCOME SCREEN */
 #welcome{
   position:fixed;inset:0;z-index:1000;
   display:flex;align-items:center;justify-content:center;
   flex-direction:column;text-align:center;padding:25px;
-  background:
-    radial-gradient(circle at 50% 40%,#63227c 0%,#281036 35%,#090611 78%);
-  animation:welcomeGlow 2s ease-in-out infinite alternate;
+  background:radial-gradient(circle at 50% 40%,#63227c 0%,#281036 35%,#090611 78%);
+  animation:welcomeGlow 2s ease-in-out infinite alternate
 }
-#welcome .earth{font-size:65px;margin-bottom:22px;
-  animation:earthFloat 1.8s ease-in-out infinite}
+#welcome .earth{font-size:65px;margin-bottom:22px;animation:earthFloat 1.8s ease-in-out infinite}
 #welcome h1{
   font-size:30px;font-weight:900;letter-spacing:3px;
   text-shadow:0 0 12px #d34bff,0 0 28px #8c2bb7
 }
 #welcome p{color:#e0c5ee;font-size:14px;margin-top:13px}
-.welcome-line{
-  width:130px;height:4px;border-radius:10px;
-  background:#4c2b5c;margin-top:30px;overflow:hidden
-}
+.welcome-line{width:130px;height:4px;border-radius:10px;background:#4c2b5c;margin-top:30px;overflow:hidden}
 .welcome-line span{
   display:block;height:100%;width:100%;
   background:linear-gradient(90deg,#a42bdb,#ff5cb8);
@@ -46,14 +39,12 @@ body{
 #welcome.hide{animation:fadeOut .4s forwards}
 @keyframes fadeOut{to{opacity:0;visibility:hidden}}
 
-/* MAIN PAGE */
 header{
   text-align:center;padding:25px 12px 18px;position:sticky;top:0;
   z-index:10;background:rgba(10,6,17,.96);
   backdrop-filter:blur(12px);border-bottom:1px solid rgba(190,80,255,.2)
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;
-  text-shadow:0 0 14px #c33cff}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;text-shadow:0 0 14px #c33cff}
 .subtitle{color:#c9a9d8;font-size:13px;margin-top:7px}
 .count{
   display:inline-block;margin-top:12px;padding:8px 17px;
@@ -62,8 +53,7 @@ header{
 }
 .count span{color:#5cff9a;margin-right:5px}
 .container{max-width:1100px;margin:auto;padding:18px 12px 35px}
-.section-title{font-size:17px;font-weight:bold;
-  margin:10px 3px 17px;color:#f1d8ff}
+.section-title{font-size:17px;font-weight:bold;margin:10px 3px 17px;color:#f1d8ff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .profile{
   position:relative;overflow:hidden;border-radius:16px;
@@ -88,9 +78,7 @@ header{
   padding:6px 10px;border-radius:20px;font-size:10px;
   font-weight:900;letter-spacing:.5px;box-shadow:0 2px 10px #0008
 }
-.status.live{
-  background:#087d42;color:white;box-shadow:0 0 12px #00ff75
-}
+.status.live{background:#087d42;color:white;box-shadow:0 0 12px #00ff75}
 .status.offline{background:#45404b;color:#eee}
 .status.live .dot{
   display:inline-block;width:7px;height:7px;background:#7dffad;
@@ -98,8 +86,7 @@ header{
 }
 @keyframes blink{50%{opacity:.25}}
 .info{padding:11px 10px 13px}
-.name{font-size:15px;font-weight:bold;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
+.name{font-size:15px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .country{color:#d0b4dd;font-size:12px;margin-top:6px}
 .open-btn{
   display:block;text-align:center;margin-top:10px;padding:9px 5px;
@@ -129,7 +116,7 @@ footer{text-align:center;color:#927d9e;font-size:12px;padding:25px 10px}
 <header>
   <div class="logo">🌍 GLOBAL LIVE</div>
   <div class="subtitle">Discover people around the world</div>
-  <div class="count"><span>●</span> Explore 50 profiles</div>
+  <div class="count"><span>●</span> Explore 48 profiles</div>
 </header>
 
 <main class="container">
@@ -140,134 +127,196 @@ footer{text-align:center;color:#927d9e;font-size:12px;padding:25px 10px}
 <footer>Global Live</footer>
 
 <script>
-const people = [
-{name:"Amara",country:"Kenya",flag:"🇰🇪",gender:"women",photo:1},
-{name:"Daniel",country:"Kenya",flag:"🇰🇪",gender:"men",photo:1},
-{name:"Aisha",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:2},
-{name:"Michael",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:2},
-{name:"Grace",country:"South Africa",flag:"🇿🇦",gender:"women",photo:3},
-{name:"David",country:"Canada",flag:"🇨🇦",gender:"men",photo:3},
-{name:"Zara",country:"United States",flag:"🇺🇸",gender:"women",photo:4},
-{name:"Samuel",country:"Ghana",flag:"🇬🇭",gender:"men",photo:4},
-{name:"Maya",country:"Uganda",flag:"🇺🇬",gender:"women",photo:5},
-{name:"Noah",country:"United Kingdom",flag:"🇬🇧",gender:"men",photo:5},
-{name:"Nia",country:"Kenya",flag:"🇰🇪",gender:"women",photo:6},
-{name:"Lucas",country:"France",flag:"🇫🇷",gender:"men",photo:6},
-{name:"Sofia",country:"Brazil",flag:"🇧🇷",gender:"women",photo:7},
-{name:"Ethan",country:"Australia",flag:"🇦🇺",gender:"men",photo:7},
-{name:"Layla",country:"Nigeria",flag:"🇳🇬",gender:"women",photo:8},
-{name:"Jayden",country:"Kenya",flag:"🇰🇪",gender:"men",photo:8},
-{name:"Zuri",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:9},
-{name:"Adam",country:"Germany",flag:"🇩🇪",gender:"men",photo:9},
-{name:"Bella",country:"Canada",flag:"🇨🇦",gender:"women",photo:10},
-{name:"Leo",country:"United States",flag:"🇺🇸",gender:"men",photo:10},
-{name:"Naomi",country:"South Africa",flag:"🇿🇦",gender:"women",photo:11},
-{name:"Ryan",country:"Ireland",flag:"🇮🇪",gender:"men",photo:11},
-{name:"Mila",country:"Kenya",flag:"🇰🇪",gender:"women",photo:12},
-{name:"Oliver",country:"United Kingdom",flag:"🇬🇧",gender:"men",photo:12},
-{name:"Imani",country:"Ghana",flag:"🇬🇭",gender:"women",photo:13},
-{name:"Isaac",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:13},
-{name:"Elena",country:"Spain",flag:"🇪🇸",gender:"women",photo:14},
-{name:"Nathan",country:"Canada",flag:"🇨🇦",gender:"men",photo:14},
-{name:"Ruby",country:"Uganda",flag:"🇺🇬",gender:"women",photo:15},
-{name:"Aaron",country:"Kenya",flag:"🇰🇪",gender:"men",photo:15},
-{name:"Chloe",country:"Australia",flag:"🇦🇺",gender:"women",photo:16},
-{name:"Dylan",country:"United States",flag:"🇺🇸",gender:"men",photo:16},
-{name:"Amira",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:17},
-{name:"James",country:"South Africa",flag:"🇿🇦",gender:"men",photo:17},
-{name:"Lina",country:"Nigeria",flag:"🇳🇬",gender:"women",photo:18},
-{name:"Daniel",country:"France",flag:"🇫🇷",gender:"men",photo:18},
-{name:"Talia",country:"Kenya",flag:"🇰🇪",gender:"women",photo:19},
-{name:"Mason",country:"Germany",flag:"🇩🇪",gender:"men",photo:19},
-{name:"Eva",country:"Canada",flag:"🇨🇦",gender:"women",photo:20},
-{name:"Theo",country:"Ghana",flag:"🇬🇭",gender:"men",photo:20},
-{name:"Ava",country:"United Kingdom",flag:"🇬🇧",gender:"women",photo:21},
-{name:"Elijah",country:"Kenya",flag:"🇰🇪",gender:"men",photo:21},
-{name:"Mariam",country:"Uganda",flag:"🇺🇬",gender:"women",photo:22},
-{name:"Benjamin",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:22},
-{name:"Kiara",country:"South Africa",flag:"🇿🇦",gender:"women",photo:23},
-{name:"Sebastian",country:"Brazil",flag:"🇧🇷",gender:"men",photo:23},
-{name:"Leila",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:24},
-{name:"Julian",country:"Canada",flag:"🇨🇦",gender:"men",photo:24},
-{name:"Zoe",country:"United States",flag:"🇺🇸",gender:"women",photo:25},
-{name:"Caleb",country:"Kenya",flag:"🇰🇪",gender:"men",photo:25}
+/* Picha 48 zilizopo kwenye GitHub repository */
+const uploadedPhotos = [
+"images.jpeg",
+"images (1).jpeg",
+"images (2).jpeg",
+"images (3).jpeg",
+"images (4).jpeg",
+"images (5).jpeg",
+"images (6).jpeg",
+"images (7).jpeg",
+"images (8).jpeg",
+"images (9).jpeg",
+"images (10).jpeg",
+"images (11).jpeg",
+"images (12).jpeg",
+"images (13).jpeg",
+"images (14).jpeg",
+"images (15).jpeg",
+"images (16).jpeg",
+"images (17).jpeg",
+"images (18).jpeg",
+"images (19).jpeg",
+"images (20).jpeg",
+"images (21).jpeg",
+"images (22).jpeg",
+"images (23).jpeg",
+"images (24).jpeg",
+"images (25).jpeg",
+"images (26).jpeg",
+"images (27).jpeg",
+"images (29).jpeg",
+"images (30).jpeg",
+"images (31).jpeg",
+"images (32).jpeg",
+"images (33).jpeg",
+"images (34).jpeg",
+"images (35).jpeg",
+"images (36).jpeg",
+"images (37).jpeg",
+"images (38).jpeg",
+"images (39).jpeg",
+"images (40).jpeg",
+"images (41).jpeg",
+"images (42).jpeg",
+"images (43).jpeg",
+"images (44).jpeg",
+"images (45).jpeg",
+"images (46).jpeg",
+"images (47).jpeg",
+"images (48).jpeg"
 ];
 
-const grid = document.getElementById("profiles");
+/* Profile details */
+const people = [
+{name:"Amara",country:"Kenya",flag:"🇰🇪"},
+{name:"beck",country:"india",flag:"🇨🇭"},
+{name:"Aisha",country:"Tanzania",flag:"🇹🇿"},
+{name:"Michael",country:"Nigeria",flag:"🇳🇬"},
+{name:"Grace",country:"South Africa",flag:"🇿🇦"},
+{name:"David",country:"Canada",flag:"🇨🇦"},
+{name:"Zara",country:"United States",flag:"🇺🇸"},
+{name:"Samuel",country:"Ghana",flag:"🇬🇭"},
+{name:"Maya",country:"Uganda",flag:"🇺🇬"},
+{name:"Noah",country:"United Kingdom",flag:"🇬🇧"},
+{name:"Nia",country:"Kenya",flag:"🇰🇪"},
+{name:"Lucas",country:"France",flag:"🇫🇷"},
+{name:"Sofia",country:"Brazil",flag:"🇧🇷"},
+{name:"Ethan",country:"Australia",flag:"🇦🇺"},
+{name:"Layla",country:"Nigeria",flag:"🇳🇬"},
+{name:"Jayden",country:"Kenya",flag:"🇰🇪"},
+{name:"Zuri",country:"Tanzania",flag:"🇹🇿"},
+{name:"Adam",country:"Germany",flag:"🇩🇪"},
+{name:"Bella",country:"Canada",flag:"🇨🇦"},
+{name:"Leo",country:"United States",flag:"🇺🇸"},
+{name:"Naomi",country:"South Africa",flag:"🇿🇦"},
+{name:"Ryan",country:"Ireland",flag:"🇮🇪"},
+{name:"Mila",country:"Kenya",flag:"🇰🇪"},
+{name:"Oliver",country:"United Kingdom",flag:"🇬🇧"},
+{name:"Imani",country:"Ghana",flag:"🇬🇭"},
+{name:"Isaac",country:"Nigeria",flag:"🇳🇬"},
+{name:"Elena",country:"Spain",flag:"🇪🇸"},
+{name:"Nathan",country:"Canada",flag:"🇨🇦"},
+{name:"Ruby",country:"Uganda",flag:"🇺🇬"},
+{name:"Aaron",country:"Kenya",flag:"🇰🇪"},
+{name:"Chloe",country:"Australia",flag:"🇦🇺"},
+{name:"Dylan",country:"United States",flag:"🇺🇸"},
+{name:"Amira",country:"Tanzania",flag:"🇹🇿"},
+{name:"James",country:"South Africa",flag:"🇿🇦"},
+{name:"Lina",country:"Nigeria",flag:"🇳🇬"},
+{name:"Daniel",country:"France",flag:"🇫🇷"},
+{name:"Talia",country:"Kenya",flag:"🇰🇪"},
+{name:"Mason",country:"Germany",flag:"🇩🇪"},
+{name:"Eva",country:"Canada",flag:"🇨🇦"},
+{name:"Theo",country:"Ghana",flag:"🇬🇭"},
+{name:"Ava",country:"United Kingdom",flag:"🇬🇧"},
+{name:"Elijah",country:"Kenya",flag:"🇰🇪"},
+{name:"Mariam",country:"Uganda",flag:"🇺🇬"},
+{name:"Benjamin",country:"Nigeria",flag:"🇳🇬"},
+{name:"Kiara",country:"South Africa",flag:"🇿🇦"},
+{name:"Sebastian",country:"Brazil",flag:"🇧🇷"},
+{name:"Leila",country:"Tanzania",flag:"🇹🇿"},
+{name:"Julian",country:"Canada",flag:"🇨🇦"},
+{name:"Zoe",country:"United States",flag:"🇺🇸"}
+];
 
-function shuffle(array) {
-  const copy = [...array];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+/* Direct GitHub image addresses */
+const IMAGE_BASE =
+"https://raw.githubusercontent.com/agnesweb2026/My-referral-website/main/";
+
+people.forEach((person,index)=>{
+  const filename=uploadedPhotos[index];
+  person.image=IMAGE_BASE+encodeURIComponent(filename);
+});
+
+const grid=document.getElementById("profiles");
+
+function shuffle(array){
+  const copy=[...array];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
   }
   return copy;
 }
 
-function openProfile(person) {
-  const params = new URLSearchParams({
-    name: person.name,
-    country: person.country,
-    flag: person.flag,
-    image: `https://randomuser.me/api/portraits/${person.gender}/${person.photo}.jpg`
+function openProfile(person){
+  const params=new URLSearchParams({
+    name:person.name,
+    country:person.country,
+    flag:person.flag,
+    image:person.image
   });
-  window.location.href = "global-chat.html?" + params.toString();
+  window.location.href="global-chat.html?"+params.toString();
 }
 
-function showProfiles() {
-  grid.innerHTML = "";
+function showProfiles(){
+  grid.innerHTML="";
 
-  shuffle(people).forEach(person => {
-    const imageUrl =
-      `https://randomuser.me/api/portraits/${person.gender}/${person.photo}.jpg`;
+  shuffle(people).forEach(person=>{
+    const card=document.createElement("article");
+    card.className="profile";
+    card.tabIndex=0;
+    card.setAttribute("role","link");
 
-    const card = document.createElement("article");
-    card.className = "profile";
-    card.tabIndex = 0;
-    card.setAttribute("role", "link");
+    const photoWrap=document.createElement("div");
+    photoWrap.className="photo-wrap";
 
-    const photoWrap = document.createElement("div");
-    photoWrap.className = "photo-wrap";
+    const img=document.createElement("img");
+    img.src=person.image;
+    img.alt=person.name;
+    img.loading="lazy";
 
-    const img = document.createElement("img");
-    img.src = imageUrl;
-    img.alt = person.name;
-    img.loading = "lazy";
-
-    img.onerror = function() {
-      this.onerror = null;
-      this.src = "https://ui-avatars.com/api/?name=" +
-        encodeURIComponent(person.name) +
-        "&background=351044&color=ffffff&size=400";
+    img.onerror=function(){
+      this.onerror=null;
+      this.style.display="none";
+      photoWrap.style.background="#24142e";
+      const errorText=document.createElement("div");
+      errorText.textContent="Photo unavailable";
+      errorText.style.cssText=
+      "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c9a9d8;font-size:12px";
+      photoWrap.appendChild(errorText);
     };
 
-    const isLive = Math.random() < 0.65;
-    const status = document.createElement("div");
-    status.className = "status " + (isLive ? "live" : "offline");
+    const isLive=Math.random()<0.65;
+    const status=document.createElement("div");
+    status.className="status "+(isLive?"live":"offline");
 
-    if (isLive) {
-      const dot = document.createElement("span");
-      dot.className = "dot";
+    if(isLive){
+      const dot=document.createElement("span");
+      dot.className="dot";
       status.appendChild(dot);
       status.appendChild(document.createTextNode("LIVE"));
-    } else {
-      status.textContent = "OFFLINE";
+    }else{
+      status.textContent="OFFLINE";
     }
 
-    const info = document.createElement("div");
-    info.className = "info";
+    const info=document.createElement("div");
+    info.className="info";
 
-    const name = document.createElement("div");
-    name.className = "name";
-    name.textContent = person.name;
+    const name=document.createElement("div");
+    name.className="name";
+    name.textContent=person.name;
 
-    const country = document.createElement("div");
-    country.className = "country";
-    country.textContent = person.flag + " " + person.country;
+    const country=document.createElement("div");
+    country.className="country";
+    country.textContent=person.flag+" "+person.country;
 
-    const button = document.createElement("div");
-    button.className = "open-btn";
-    button.textContent = "VIEW PROFILE";
+    const button=document.createElement("div");
+    button.className="open-btn";
+    button.textContent="VIEW PROFILE";
 
     photoWrap.appendChild(img);
     photoWrap.appendChild(status);
@@ -277,9 +326,9 @@ function showProfiles() {
     card.appendChild(photoWrap);
     card.appendChild(info);
 
-    card.addEventListener("click", () => openProfile(person));
-    card.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
+    card.addEventListener("click",()=>openProfile(person));
+    card.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){
         event.preventDefault();
         openProfile(person);
       }
@@ -291,12 +340,13 @@ function showProfiles() {
 
 showProfiles();
 
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const welcome = document.getElementById("welcome");
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    const welcome=document.getElementById("welcome");
+    if(!welcome)return;
     welcome.classList.add("hide");
-    setTimeout(() => welcome.remove(), 450);
-  }, 3000);
+    setTimeout(()=>welcome.remove(),450);
+  },3000);
 });
 </script>
 
