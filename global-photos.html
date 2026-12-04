@@ -1,1 +1,339 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>Global Live</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, #351044 0%, #130b20 38%, #08060d 75%);
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 25px 12px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(10, 6, 17, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(190, 80, 255, .2);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 14px #c33cff;
+}
+
+.subtitle {
+  color: #c9a9d8;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.count {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 17px;
+  border-radius: 30px;
+  background: #21112d;
+  border: 1px solid #8435a8;
+  color: #e7b9ff;
+  font-size: 13px;
+}
+
+.count span {
+  color: #5cff9a;
+  margin-right: 5px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px 12px 35px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 10px 3px 17px;
+  color: #f1d8ff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.profile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #291337, #130d1c);
+  border: 1px solid rgba(199, 95, 255, .35);
+  box-shadow: 0 5px 20px rgba(0,0,0,.35);
+  cursor: pointer;
+  transition: transform .2s, border-color .2s;
+}
+
+.profile:active {
+  transform: scale(.97);
+}
+
+.profile:hover {
+  border-color: #d46aff;
+}
+
+.photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  overflow: hidden;
+  background: #24142e;
+}
+
+.profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
+}
+
+.profile:hover img {
+  transform: scale(1.04);
+}
+
+.info {
+  padding: 11px 10px 13px;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.country {
+  color: #d0b4dd;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.open-btn {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  padding: 9px 5px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #7022a0, #b22d83);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #927d9e;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+@media (min-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 GLOBAL LIVE</div>
+  <div class="subtitle">Discover people around the world</div>
+  <div class="count"><span>●</span> Explore 50 profiles</div>
+</header>
+
+<main class="container">
+  <div class="section-title">✨ Explore profiles</div>
+  <div class="grid" id="profiles"></div>
+</main>
+
+<footer>
+  Global Live
+</footer>
+
+<script>
+const people = [
+  {name:"Amara",country:"Kenya",flag:"🇰🇪",gender:"women",photo:1},
+  {name:"Daniel",country:"Kenya",flag:"🇰🇪",gender:"men",photo:1},
+  {name:"Aisha",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:2},
+  {name:"Michael",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:2},
+  {name:"Grace",country:"South Africa",flag:"🇿🇦",gender:"women",photo:3},
+  {name:"David",country:"Canada",flag:"🇨🇦",gender:"men",photo:3},
+  {name:"Zara",country:"United States",flag:"🇺🇸",gender:"women",photo:4},
+  {name:"Samuel",country:"Ghana",flag:"🇬🇭",gender:"men",photo:4},
+  {name:"Maya",country:"Uganda",flag:"🇺🇬",gender:"women",photo:5},
+  {name:"Noah",country:"United Kingdom",flag:"🇬🇧",gender:"men",photo:5},
+
+  {name:"Nia",country:"Kenya",flag:"🇰🇪",gender:"women",photo:6},
+  {name:"Lucas",country:"France",flag:"🇫🇷",gender:"men",photo:6},
+  {name:"Sofia",country:"Brazil",flag:"🇧🇷",gender:"women",photo:7},
+  {name:"Ethan",country:"Australia",flag:"🇦🇺",gender:"men",photo:7},
+  {name:"Layla",country:"Nigeria",flag:"🇳🇬",gender:"women",photo:8},
+  {name:"Jayden",country:"Kenya",flag:"🇰🇪",gender:"men",photo:8},
+  {name:"Zuri",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:9},
+  {name:"Adam",country:"Germany",flag:"🇩🇪",gender:"men",photo:9},
+  {name:"Bella",country:"Canada",flag:"🇨🇦",gender:"women",photo:10},
+  {name:"Leo",country:"United States",flag:"🇺🇸",gender:"men",photo:10},
+
+  {name:"Naomi",country:"South Africa",flag:"🇿🇦",gender:"women",photo:11},
+  {name:"Ryan",country:"Ireland",flag:"🇮🇪",gender:"men",photo:11},
+  {name:"Mila",country:"Kenya",flag:"🇰🇪",gender:"women",photo:12},
+  {name:"Oliver",country:"United Kingdom",flag:"🇬🇧",gender:"men",photo:12},
+  {name:"Imani",country:"Ghana",flag:"🇬🇭",gender:"women",photo:13},
+  {name:"Isaac",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:13},
+  {name:"Elena",country:"Spain",flag:"🇪🇸",gender:"women",photo:14},
+  {name:"Nathan",country:"Canada",flag:"🇨🇦",gender:"men",photo:14},
+  {name:"Ruby",country:"Uganda",flag:"🇺🇬",gender:"women",photo:15},
+  {name:"Aaron",country:"Kenya",flag:"🇰🇪",gender:"men",photo:15},
+
+  {name:"Chloe",country:"Australia",flag:"🇦🇺",gender:"women",photo:16},
+  {name:"Dylan",country:"United States",flag:"🇺🇸",gender:"men",photo:16},
+  {name:"Amira",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:17},
+  {name:"James",country:"South Africa",flag:"🇿🇦",gender:"men",photo:17},
+  {name:"Lina",country:"Nigeria",flag:"🇳🇬",gender:"women",photo:18},
+  {name:"Daniel",country:"France",flag:"🇫🇷",gender:"men",photo:18},
+  {name:"Talia",country:"Kenya",flag:"🇰🇪",gender:"women",photo:19},
+  {name:"Mason",country:"Germany",flag:"🇩🇪",gender:"men",photo:19},
+  {name:"Eva",country:"Canada",flag:"🇨🇦",gender:"women",photo:20},
+  {name:"Theo",country:"Ghana",flag:"🇬🇭",gender:"men",photo:20},
+
+  {name:"Ava",country:"United Kingdom",flag:"🇬🇧",gender:"women",photo:21},
+  {name:"Elijah",country:"Kenya",flag:"🇰🇪",gender:"men",photo:21},
+  {name:"Mariam",country:"Uganda",flag:"🇺🇬",gender:"women",photo:22},
+  {name:"Benjamin",country:"Nigeria",flag:"🇳🇬",gender:"men",photo:22},
+  {name:"Kiara",country:"South Africa",flag:"🇿🇦",gender:"women",photo:23},
+  {name:"Sebastian",country:"Brazil",flag:"🇧🇷",gender:"men",photo:23},
+  {name:"Leila",country:"Tanzania",flag:"🇹🇿",gender:"women",photo:24},
+  {name:"Julian",country:"Canada",flag:"🇨🇦",gender:"men",photo:24},
+  {name:"Zoe",country:"United States",flag:"🇺🇸",gender:"women",photo:25},
+  {name:"Caleb",country:"Kenya",flag:"🇰🇪",gender:"men",photo:25}
+];
+
+const grid = document.getElementById("profiles");
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function openProfile(person) {
+  const params = new URLSearchParams({
+    name: person.name,
+    country: person.country,
+    flag: person.flag,
+    image: `https://randomuser.me/api/portraits/${person.gender}/${person.photo}.jpg`
+  });
+
+  window.location.href = "global-chat.html?" + params.toString();
+}
+
+function showProfiles() {
+  grid.innerHTML = "";
+
+  shuffle(people).forEach(person => {
+    const imageUrl =
+      `https://randomuser.me/api/portraits/${person.gender}/${person.photo}.jpg`;
+
+    const card = document.createElement("article");
+    card.className = "profile";
+    card.tabIndex = 0;
+    card.setAttribute("role", "link");
+    card.setAttribute("aria-label", `Open ${person.name}'s profile`);
+
+    const photoWrap = document.createElement("div");
+    photoWrap.className = "photo-wrap";
+
+    const img = document.createElement("img");
+    img.src = imageUrl;
+    img.alt = person.name;
+    img.loading = "lazy";
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = "https://ui-avatars.com/api/?name=" +
+        encodeURIComponent(person.name) +
+        "&background=351044&color=ffffff&size=400";
+    };
+
+    const info = document.createElement("div");
+    info.className = "info";
+
+    const name = document.createElement("div");
+    name.className = "name";
+    name.textContent = person.name;
+
+    const country = document.createElement("div");
+    country.className = "country";
+    country.textContent = person.flag + " " + person.country;
+
+    const button = document.createElement("div");
+    button.className = "open-btn";
+    button.textContent = "VIEW PROFILE";
+
+    photoWrap.appendChild(img);
+    info.appendChild(name);
+    info.appendChild(country);
+    info.appendChild(button);
+
+    card.appendChild(photoWrap);
+    card.appendChild(info);
+
+    card.addEventListener("click", () => openProfile(person));
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProfile(person);
+      }
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+showProfiles();
+</script>
+
+</body>
+  </html>
+
