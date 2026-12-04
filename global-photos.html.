@@ -3,151 +3,160 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Photos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Live</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09070d;color:white;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#120b18;padding:17px 12px;text-align:center;border-bottom:1px solid #512052}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.live{color:#ff315e;text-shadow:0 0 12px #ff315e}
-.count{margin-top:8px;color:#ddd;font-size:13px}
-.notice{padding:10px;text-align:center;color:#c5a9c9;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
-.profile{position:relative;overflow:hidden;border-radius:13px;background:#1a1320;border:1px solid #38223e;text-decoration:none;color:white;min-width:0}
-.profile img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#211827}
-.info{padding:10px}
-.name{font-weight:bold;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.country{font-size:12px;color:#c6b9ca;margin-top:5px}
-.status{position:absolute;top:9px;left:8px;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:bold;background:#333}
-.status.online{background:#087b45;color:white;box-shadow:0 0 10px #00d875}
-.status.offline{background:#403a43;color:#ddd}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px}}
+body{margin:0;background:#08060d;color:white;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;padding:17px 12px;text-align:center;background:linear-gradient(120deg,#170923,#350b3e,#170923);border-bottom:1px solid #8425a0}
+header h1{margin:0;color:#edb5ff;font-size:25px;letter-spacing:2px;text-shadow:0 0 12px #d000ff}
+#onlineCount{margin-top:8px;color:#39ed9a;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:12px}
+.profile{position:relative;display:block;overflow:hidden;height:245px;border-radius:13px;background:#1b1021;border:1px solid #4b2457;text-decoration:none;color:white;box-shadow:0 0 10px #210b2c}
+.profile img{width:100%;height:100%;object-fit:cover;display:block}
+.profileInfo{position:absolute;bottom:0;left:0;right:0;padding:35px 9px 10px;background:linear-gradient(transparent,rgba(0,0,0,.95))}
+.profileName{font-weight:bold;font-size:14px}
+.country{margin-top:4px;color:#e4d3eb;font-size:12px}
+.live{position:absolute;top:9px;left:9px;padding:6px 9px;border-radius:20px;background:#087c42;color:white;font-size:11px;font-weight:bold;box-shadow:0 0 12px #00ff77}
+.liveDot{display:inline-block;width:7px;height:7px;background:#65ff9e;border-radius:50%;margin-right:4px;animation:blink 1s infinite}
+.offline{position:absolute;top:9px;left:9px;padding:6px 9px;border-radius:20px;background:#25212a;color:#c9c2ce;font-size:11px}
+@keyframes blink{50%{opacity:.25}}
+#welcome{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#050308;text-align:center}
+#welcome h2{color:#edb5ff;font-size:30px;letter-spacing:3px;text-shadow:0 0 15px #d000ff}
+#welcome p{color:#c9b5d0;font-size:13px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.profile{height:290px}}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">GLOBAL <span class="live">LIVE</span></div>
-  <div class="count" id="onlineCount">20 people online</div>
-</header>
-
-<div class="notice">
-  Illustrative profiles and simulated online activity. Photos are for demonstration.
+<div id="welcome">
+<h2>GLOBAL LIVE</h2>
+<p>Welcome</p>
 </div>
 
-<main class="grid" id="photoGrid"></main>
+<header>
+<h1>🌍 GLOBAL LIVE</h1>
+<div id="onlineCount">● Connecting...</div>
+</header>
+
+<div id="grid"></div>
 
 <script>
-const women = [
- ["Amara","Nigeria","🇳🇬"],["Grace","Kenya","🇰🇪"],
- ["Amina","Tanzania","🇹🇿"],["Sofia","Brazil","🇧🇷"],
- ["Maya","Canada","🇨🇦"],["Lina","France","🇫🇷"],
- ["Zara","South Africa","🇿🇦"],["Nia","USA","🇺🇸"],
- ["Fatima","Morocco","🇲🇦"],["Ella","UK","🇬🇧"],
- ["Chloe","Australia","🇦🇺"],["Neema","Tanzania","🇹🇿"],
- ["Joy","Ghana","🇬🇭"],["Mariam","Kenya","🇰🇪"],
- ["Isabella","Italy","🇮🇹"],["Anaya","India","🇮🇳"],
- ["Diana","Uganda","🇺🇬"],["Mila","Germany","🇩🇪"],
- ["Aisha","Nigeria","🇳🇬"],["Sarah","Canada","🇨🇦"],
- ["Rose","Congo","🇨🇩"],["Eva","Spain","🇪🇸"],
- ["Lydia","Kenya","🇰🇪"],["Zoe","USA","🇺🇸"],
- ["Naomi","South Africa","🇿🇦"]
+const women=[
+["Amina","Kenya","🇰🇪",1],["Grace","Nigeria","🇳🇬",2],
+["Sophia","Canada","🇨🇦",3],["Maria","Tanzania","🇹🇿",4],
+["Linda","South Africa","🇿🇦",5],["Faith","Uganda","🇺🇬",6],
+["Joy","Ghana","🇬🇭",7],["Diana","Kenya","🇰🇪",8],
+["Angel","Nigeria","🇳🇬",9],["Rose","Congo","🇨🇩",10],
+["Mercy","Tanzania","🇹🇿",11],["Bella","USA","🇺🇸",12],
+["Nina","Canada","🇨🇦",13],["Esther","Kenya","🇰🇪",14],
+["Sharon","Nigeria","🇳🇬",15],["Vanessa","South Africa","🇿🇦",16],
+["Mariam","Congo","🇨🇩",17],["Jane","Ghana","🇬🇭",18],
+["Deborah","Kenya","🇰🇪",19],["Nicole","USA","🇺🇸",20],
+["Ruth","Tanzania","🇹🇿",21],["Caroline","Nigeria","🇳🇬",22],
+["Winnie","Uganda","🇺🇬",23],["Chloe","Canada","🇨🇦",24],
+["Brenda","Congo","🇨🇩",25]
 ];
 
-const men = [
- ["Daniel","Kenya","🇰🇪"],["Michael","USA","🇺🇸"],
- ["David","Nigeria","🇳🇬"],["Noah","Canada","🇨🇦"],
- ["Adam","UK","🇬🇧"],["Samuel","Ghana","🇬🇭"],
- ["Brian","Tanzania","🇹🇿"],["Leo","France","🇫🇷"],
- ["James","Australia","🇦🇺"],["Ethan","Germany","🇩🇪"],
- ["Kevin","Uganda","🇺🇬"],["Joseph","Kenya","🇰🇪"],
- ["Lucas","Brazil","🇧🇷"],["Omar","Morocco","🇲🇦"],
- ["Peter","Congo","🇨🇩"],["Ryan","USA","🇺🇸"],
- ["Alex","Spain","🇪🇸"],["Victor","Nigeria","🇳🇬"],
- ["Mark","South Africa","🇿🇦"],["Eric","Tanzania","🇹🇿"],
- ["John","Canada","🇨🇦"],["Daniel","Ghana","🇬🇭"],
- ["Paul","Kenya","🇰🇪"],["Theo","Italy","🇮🇹"],
- ["Isaac","Nigeria","🇳🇬"]
+const men=[
+["Daniel","Kenya","🇰🇪",1],["David","Nigeria","🇳🇬",2],
+["Michael","Canada","🇨🇦",3],["James","Tanzania","🇹🇿",4],
+["Brian","South Africa","🇿🇦",5],["Kevin","Uganda","🇺🇬",6],
+["Samuel","Ghana","🇬🇭",7],["Joshua","Kenya","🇰🇪",8],
+["Eric","Nigeria","🇳🇬",9],["Peter","Congo","🇨🇩",10],
+["John","Tanzania","🇹🇿",11],["Alex","USA","🇺🇸",12],
+["Chris","Canada","🇨🇦",13],["Mark","Kenya","🇰🇪",14],
+["Joseph","Nigeria","🇳🇬",15],["Paul","South Africa","🇿🇦",16],
+["Victor","Congo","🇨🇩",17],["Henry","Ghana","🇬🇭",18],
+["Martin","Kenya","🇰🇪",19],["Robert","USA","🇺🇸",20],
+["Patrick","Tanzania","🇹🇿",21],["Anthony","Nigeria","🇳🇬",22],
+["George","Uganda","🇺🇬",23],["Richard","Canada","🇨🇦",24],
+["Stephen","Congo","🇨🇩",25]
 ];
 
-let profiles = [
- ...women.map((p,i)=>({id:"w"+(i+1),name:p[0],country:p[1],flag:p[2],gender:"women",photo:i+1})),
- ...men.map((p,i)=>({id:"m"+(i+1),name:p[0],country:p[1],flag:p[2],gender:"men",photo:i+1}))
-];
+let profiles=[];
 
-let onlineIds = new Set();
+women.forEach(p=>profiles.push({
+name:p[0],country:p[1],flag:p[2],
+image:"https://randomuser.me/api/portraits/women/"+p[3]+".jpg"
+}));
 
-function shuffle(array){
-  return [...array].sort(()=>Math.random()-0.5);
+men.forEach(p=>profiles.push({
+name:p[0],country:p[1],flag:p[2],
+image:"https://randomuser.me/api/portraits/men/"+p[3]+".jpg"
+}));
+
+function shuffle(a){
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
 }
 
 function updateProfiles(){
-  const onlineChoices=[20,30,38,42];
-  const onlineTotal=onlineChoices[Math.floor(Math.random()*onlineChoices.length)];
+const grid=document.getElementById("grid");
+grid.innerHTML="";
+const choices=[20,30,38,42];
+const onlineTotal=choices[Math.floor(Math.random()*choices.length)];
+document.getElementById("onlineCount").textContent=
+"● "+onlineTotal+" profiles online";
 
-  const shuffled=shuffle(profiles);
-  onlineIds=new Set(shuffled.slice(0,onlineTotal).map(p=>p.id));
+shuffle([...profiles]).forEach((person,index)=>{
+const link=document.createElement("a");
+link.className="profile";
 
-  document.getElementById("onlineCount").textContent =
-    onlineTotal+" people online";
+const params=new URLSearchParams({
+name:person.name,
+country:person.country,
+flag:person.flag,
+image:person.image
+});
+link.href="global-chat.html?"+params.toString();
 
-  const grid=document.getElementById("photoGrid");
-  grid.innerHTML="";
+const img=document.createElement("img");
+img.src=person.image;
+img.alt=person.name;
+img.loading="lazy";
 
-  shuffled.forEach(profile=>{
-    const isOnline=onlineIds.has(profile.id);
-    const card=document.createElement("a");
-    card.className="profile";
+const info=document.createElement("div");
+info.className="profileInfo";
 
-    const imageUrl=
-      "https://randomuser.me/api/portraits/"+
-      profile.gender+"/"+profile.photo+".jpg";
+const name=document.createElement("div");
+name.className="profileName";
+name.textContent=person.name;
 
-    card.href="global-chat.html?"+
-      new URLSearchParams({
-        id:profile.id,
-        name:profile.name,
-        country:profile.country,
-        flag:profile.flag,
-        image:imageUrl
-      }).toString();
+const country=document.createElement("div");
+country.className="country";
+country.textContent=person.flag+" "+person.country;
 
-    card.innerHTML=`
-      <img src="${imageUrl}" alt="Illustrative profile portrait"
-           loading="lazy">
-      <span class="status ${isOnline?"online":"offline"}">
-        ${isOnline?"● ONLINE":"OFFLINE"}
-      </span>
-      <div class="info">
-        <div class="name">${profile.name}</div>
-        <div class="country">${profile.flag} ${profile.country}</div>
-      </div>
-    `;
+info.appendChild(name);
+info.appendChild(country);
 
-    grid.appendChild(card);
-  });
+if(index<onlineTotal){
+const live=document.createElement("div");
+live.className="live";
+live.innerHTML='<span class="liveDot"></span>LIVE';
+link.appendChild(live);
+}else{
+const offline=document.createElement("div");
+offline.className="offline";
+offline.textContent="OFFLINE";
+link.appendChild(offline);
 }
 
-updateProfiles();
-setInterval(updateProfiles,60000);
-
-// Welcome screen for 2 seconds before showing the photos
-document.getElementById("photoGrid").style.display="none";
-const welcome=document.createElement("div");
-welcome.id="welcome";
-welcome.style.cssText=
- "height:75vh;display:flex;align-items:center;justify-content:center;"+
- "flex-direction:column;text-align:center;font-size:25px;font-weight:bold";
-welcome.innerHTML=
- 'WELCOME TO <span style="color:#ff315e">GLOBAL LIVE</span>'+
- '<p style="font-size:13px;color:#c5a9c9">Explore profiles</p>';
-document.body.insertBefore(welcome,document.getElementById("photoGrid"));
+link.appendChild(img);
+link.appendChild(info);
+grid.appendChild(link);
+});
+}
 
 setTimeout(()=>{
-  welcome.remove();
-  document.getElementById("photoGrid").style.display="grid";
+document.getElementById("welcome").style.display="none";
+updateProfiles();
 },2000);
+
+setInterval(updateProfiles,60000);
 </script>
 </body>
 </html>
