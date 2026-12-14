@@ -659,7 +659,7 @@ module.exports = async function handler(
     const ALLOWED_AMOUNTS = [
       399,
       217,
-      107,
+      103,
       49
     ];
 
