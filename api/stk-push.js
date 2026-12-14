@@ -113,9 +113,9 @@ module.exports = async function handler(req, res) {
 
   const ALLOWED_AMOUNTS = [
     399,
-    300,
-    199,
-    80
+    190,
+    107,
+    49
   ];
 
   const paymentAmount =
