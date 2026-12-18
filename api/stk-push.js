@@ -115,7 +115,8 @@ module.exports = async function handler(req, res) {
     399,
     217,
     103,
-    49
+    75.9
+    
   ];
 
   const paymentAmount =
