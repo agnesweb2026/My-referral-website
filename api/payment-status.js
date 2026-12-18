@@ -660,7 +660,7 @@ module.exports = async function handler(
       399,
       217,
       103,
-      49
+      75.9
     ];
 
 
