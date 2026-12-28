@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,7 +41,7 @@ button{cursor:pointer}
  overflow:hidden;transition:.2s ease
 }
 
-/* BURNING MONTHLY PACKAGE — DESIGN A */
+/* GOLD PACKAGE */
 .package.monthly{
   z-index:1;
   overflow:visible;
@@ -336,7 +335,7 @@ button{cursor:pointer}
  .minutes{font-size:21px}
  .price{font-size:18px}
 }
- 
+
 /* PREMIUM STREAMING PAYMENT DESIGN */
 :root{
   color-scheme:dark;
@@ -344,9 +343,7 @@ button{cursor:pointer}
   --gold:#ffc45c;
 }
 
-html,body{
-  background:#07090d;
-}
+html,body{background:#07090d}
 
 .page{
   padding:25px 13px 42px;
@@ -354,9 +351,7 @@ html,body{
     radial-gradient(ellipse at 50% 0%,rgba(32,232,121,.16),transparent 43%),
     linear-gradient(180deg,#090d12,#050609);
 }
-
 .wrap{max-width:560px}
-
 .header{
   padding:25px 17px 21px;
   margin-bottom:24px;
@@ -365,24 +360,19 @@ html,body{
   background:linear-gradient(145deg,#1b2525,#0c1116);
   box-shadow:0 15px 35px #0008;
 }
-
 .header h1{
   font-size:29px;
   letter-spacing:1px;
   color:#dffff0;
 }
-
 .header p{color:#a5b1ba}
-
 .secure{
   border:1px solid #245a40;
   background:#10251b;
   color:#8cf3b8;
   font-weight:bold;
 }
-
 .packages{gap:12px}
-
 .package{
   min-height:155px;
   padding:19px 12px;
@@ -391,13 +381,11 @@ html,body{
   background:linear-gradient(145deg,#202a35,#10151c);
   box-shadow:0 10px 25px #0005;
 }
-
 .package.selected{
   border:2px solid var(--green);
   background:linear-gradient(145deg,#173426,#101b20);
   box-shadow:0 0 20px #20e87922;
 }
-
 .badge{
   top:10px;
   right:9px;
@@ -407,33 +395,23 @@ html,body{
   color:#a9f8c8;
   font-size:9px;
 }
-
 .minutes{
   margin-top:13px;
   color:white;
   font-size:23px;
 }
-
 .label{
   margin-top:6px;
   color:#a6b0bc;
   font-size:11px;
 }
-
 .price{
   margin-top:15px;
   color:white;
   font-size:21px;
 }
-
-.select-text{
-  color:#87949f;
-  font-size:10px;
-}
-
-.package.selected .select-text{
-  color:var(--green);
-}
+.select-text{color:#87949f;font-size:10px}
+.package.selected .select-text{color:var(--green)}
 
 /* GOLD PREMIUM PACKAGE */
 .package.monthly{
@@ -443,33 +421,23 @@ html,body{
   box-shadow:0 10px 25px #0005;
   animation:none;
 }
-
 .package.monthly::before,
-.package.monthly::after{
-  display:none;
-}
-
+.package.monthly::after{display:none}
 .package.monthly .badge{
   background:linear-gradient(90deg,#ffe4a5,#ffb94f);
   color:#39240b;
 }
-
 .package.monthly .minutes,
 .package.monthly .price{
   color:#ffe0a0;
   text-shadow:none;
 }
-
 .package.monthly .label,
-.package.monthly .select-text{
-  color:#c7ad82;
-}
-
+.package.monthly .select-text{color:#c7ad82}
 .package.monthly.selected{
   border:2px solid var(--gold);
   box-shadow:0 0 20px #ffc45c22;
 }
-
 .selected-box{
   margin-top:18px;
   padding:19px;
@@ -477,20 +445,17 @@ html,body{
   border-radius:20px;
   background:linear-gradient(145deg,#14271e,#101820);
 }
-
 .selected-title{
   color:#91b6a0;
   font-size:10px;
   font-weight:bold;
   letter-spacing:1.5px;
 }
-
 .selected-value{
   color:#e6fff0;
   font-size:20px;
   margin-top:8px;
 }
-
 .payment-card{
   margin-top:15px;
   padding:22px 18px;
@@ -499,22 +464,9 @@ html,body{
   background:linear-gradient(145deg,#19232d,#0d1218);
   box-shadow:0 15px 35px #0006;
 }
-
-.payment-title{
-  color:white;
-  font-size:21px;
-}
-
-.payment-subtitle{
-  color:#a4afba;
-  line-height:1.6;
-}
-
-.phone-label{
-  color:#dce5eb;
-  margin-top:20px;
-}
-
+.payment-title{color:white;font-size:21px}
+.payment-subtitle{color:#a4afba;line-height:1.6}
+.phone-label{color:#dce5eb;margin-top:20px}
 .phone-input{
   min-height:53px;
   border:1px solid #35434d;
@@ -522,14 +474,11 @@ html,body{
   background:#080e13;
   color:white;
 }
-
 .phone-input:focus{
   border-color:var(--green);
   box-shadow:0 0 0 3px #20e87920;
 }
-
 .phone-hint{color:#84919d}
-
 .prompt-button{
   min-height:55px;
   border-radius:15px;
@@ -540,51 +489,66 @@ html,body{
   letter-spacing:.4px;
   box-shadow:0 8px 22px #20e87925;
 }
-
-.status-card,
-.failed-card{
+.status-card,.failed-card{
   border:1px solid #293642;
   border-radius:21px;
   background:linear-gradient(145deg,#19232d,#0d1218);
 }
-
-.status-text,
-.failed-text{color:#a4afba}
-
-.status-icon{
-  color:var(--green);
-  background:#173426;
-}
-
+.status-text,.failed-text{color:#a4afba}
+.status-icon{color:var(--green);background:#173426}
 .spinner{
   border-color:#293642;
   border-top-color:var(--green);
 }
-
 .retry-button{
   background:#202b35;
   color:white;
   border:1px solid #394651;
 }
-
 @media(max-width:500px){
   .page{padding:18px 11px 32px}
   .header{padding:22px 14px}
   .package{min-height:150px;padding:17px 10px}
   .payment-card{padding:20px 15px}
 }
+ .payment-methods{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:18px;
+}
+.method-card{
+  padding:15px 10px;
+  border:1px solid #35434d;
+  border-radius:13px;
+  background:#101820;
+  text-align:center;
+}
+.method-card.active{
+  border:1px solid #20e879;
+  background:#14271e;
+}
+.method-card strong{
+  display:block;
+  font-size:14px;
+}
+.method-card small{
+  display:block;
+  margin-top:6px;
+  color:#9aa8b2;
+  font-size:10px;
+}
 </style>
 </head>
-
 <body>
 
 <section id="paymentPage" class="page">
 <div class="wrap">
 
 <div class="header">
-<h1>M-PESA PAYMENT</h1>
-<p>Choose your subscription and pay securely.</p>
-<div class="secure">🔒 Secure M-PESA payment</div>
+  <h1>STREAMPASS</h1>
+  <p>Choose your subscription and enjoy access.</p>
+  <div class="secure">🔒 Secure payment</div>
 </div>
 
 <!-- SUBSCRIPTION PACKAGES -->
@@ -597,173 +561,213 @@ html,body{
        onclick="selectPackage(this)">
     <div class="badge">WEEKLY</div>
     <div class="minutes">1 Day</div>
-    <div class="label">24 hours SUBSCRIPTION</div>
+    <div class="label">24 HOURS SUBSCRIPTION</div>
     <div class="price">KSh 299</div>
     <div class="select-text">Tap to select</div>
   </div>
 
   <div class="package"
-       data-label="3 Days Active"
-       data-duration="1/2 hour"
+       data-label="Popular Subscription"
+       data-duration="85 Minutes"
        data-price="151"
        onclick="selectPackage(this)">
     <div class="badge">POPULAR</div>
-    <div class="minutes">1/2 hour</div>
-    <div class="label">ACTIVE FOR 85 minutes</div>
+    <div class="minutes">85 Minutes</div>
+    <div class="label">ACTIVE FOR 85 MINUTES</div>
     <div class="price">KSh 151</div>
     <div class="select-text">Tap to select</div>
   </div>
 
   <div class="package"
-       data-label="minutes"
-       data-duration="45"
+       data-label="Standard Subscription"
+       data-duration="60 Minutes"
        data-price="99"
        onclick="selectPackage(this)">
-    <div class="minutes">60 minutes</div>
-    <div class="label">active for 60 minutes</div>
+    <div class="badge">STANDARD</div>
+    <div class="minutes">60 Minutes</div>
+    <div class="label">ACTIVE FOR 60 MINUTES</div>
     <div class="price">KSh 99</div>
     <div class="select-text">Tap to select</div>
   </div>
 
   <div class="package monthly"
-       data-label="Monthly Subscription"
-       data-duration="30 Days"
+       data-label="Best Value Subscription"
+       data-duration="2 Days"
        data-price="399"
        onclick="selectPackage(this)">
-    <div class="badge">HOT DEAL</div>
-    <div class="minutes">2 days</div>
-    <div class="label">48 hours SUBSCRIPTION</div>
+    <div class="badge">BEST VALUE</div>
+    <div class="minutes">2 Days</div>
+    <div class="label">48 HOURS SUBSCRIPTION</div>
     <div class="price">KSh 399</div>
     <div class="select-text">Tap to select</div>
   </div>
 
+</div>
+
 <div class="selected-box">
   <div class="selected-title">SELECTED PACKAGE</div>
   <div id="selectedValue" class="selected-value">
-    Weekly Subscription — KSh 300
+    Weekly Subscription — KSh 299
   </div>
 </div>
 
+<!-- PAYMENT METHODS -->
 <div class="payment-card">
-<div class="payment-title">Pay with M-PESA</div>
-<div class="payment-subtitle">
-Enter your Safaricom number and we will send an M-PESA payment prompt to your phone.
-</div>
+  <div class="payment-title">Choose Payment Method</div>
+  <div class="payment-subtitle">
+    Select your preferred payment option.
+  </div>
 
-<label class="phone-label" for="phoneInput">
-Safaricom M-PESA Number
-</label>
+  <div class="payment-methods">
+    <div class="method-card active">
+      <strong>📱 M-PESA</strong>
+      <small>Pay using Safaricom</small>
+    </div>
 
-<input
-id="phoneInput"
-class="phone-input"
-type="tel"
-inputmode="numeric"
-maxlength="13"
-placeholder="01XXXXXXXX or 07XXXXXXXX"
-autocomplete="tel">
+    <div class="method-card">
+      <strong>💳 PayPal</strong>
+      <small>Coming soon</small>
+    </div>
 
-<div class="phone-hint">
-Accepted: 01XXXXXXXX, 07XXXXXXXX, 2541XXXXXXXX or 2547XXXXXXXX
-</div>
+    <div class="method-card">
+      <strong>💰 Cashia</strong>
+      <small>Coming soon</small>
+    </div>
 
-<button
-id="promptButton"
-class="prompt-button"
-onclick="sendMpesaPrompt()">
-💳 SEND M-PESA PROMPT
-</button>
+    <div class="method-card">
+      <strong>＋ Other Methods</strong>
+      <small>Coming soon</small>
+    </div>
+  </div>
+
+  <div class="payment-title" style="margin-top:22px">
+    Pay with M-PESA
+  </div>
+
+  <div class="payment-subtitle">
+    Enter your Safaricom number to receive an M-PESA payment prompt.
+  </div>
+
+  <label class="phone-label" for="phoneInput">
+    Safaricom M-PESA Number
+  </label>
+
+  <input
+    id="phoneInput"
+    class="phone-input"
+    type="tel"
+    inputmode="numeric"
+    maxlength="13"
+    placeholder="01XXXXXXXX or 07XXXXXXXX"
+    autocomplete="tel">
+
+  <div class="phone-hint">
+    Accepted: 01XXXXXXXX, 07XXXXXXXX, 2541XXXXXXXX or 2547XXXXXXXX
+  </div>
+
+  <button
+    id="promptButton"
+    class="prompt-button"
+    onclick="sendMpesaPrompt()">
+    💳 SEND M-PESA PROMPT
+  </button>
 </div>
 
 <div id="statusCard" class="status-card hidden">
-<div id="statusSpinner" class="spinner"></div>
-<div id="statusIcon" class="status-icon hidden">✓</div>
-<div id="statusTitle" class="status-title">Check your phone</div>
-<div id="statusText" class="status-text">
-Enter your M-PESA PIN on the prompt sent to your phone.
-</div>
+  <div id="statusSpinner" class="spinner"></div>
+  <div id="statusIcon" class="status-icon hidden">✓</div>
+  <div id="statusTitle" class="status-title">Check your phone</div>
+  <div id="statusText" class="status-text">
+    Follow the instructions on your phone.
+  </div>
 </div>
 
 <div id="failedCard" class="failed-card hidden">
-<div class="failed-icon">!</div>
-<div class="failed-title">No payment is done</div>
-<div id="failedText" class="failed-text">
-We could not confirm your M-PESA payment.
-</div>
-<button class="retry-button" onclick="resetPayment()">TRY AGAIN</button>
+  <div class="failed-icon">!</div>
+  <div class="failed-title">No payment is done</div>
+  <div id="failedText" class="failed-text">
+    We could not confirm your payment.
+  </div>
+  <button class="retry-button" onclick="resetPayment()">
+    TRY AGAIN
+  </button>
 </div>
 
 </div>
 </section>
 
+<!-- LIVE SCREEN -->
 <section id="liveScreen" class="hidden">
 
-<div class="live-header">
-<div class="live-title">
-<span class="red-dot"></span>
-LIVE
-</div>
-<div class="viewer-count">● Live now</div>
-</div>
+  <div class="live-header">
+    <div class="live-title">
+      <span class="red-dot"></span>
+      LIVE
+    </div>
+    <div class="viewer-count">● Live now</div>
+  </div>
 
-<div class="live-layout">
+  <div class="live-layout">
 
-<div class="chat-panel">
-<div class="chat-title">Live chat</div>
-<div id="leftChatMessages"></div>
-</div>
+    <div class="chat-panel">
+      <div class="chat-title">Live chat</div>
+      <div id="leftChatMessages"></div>
+    </div>
 
-<div class="video-area">
-<video
-id="liveVideo"
-playsinline
-webkit-playsinline
-preload="auto">
-</video>
+    <div class="video-area">
+      <video
+        id="liveVideo"
+        playsinline
+        webkit-playsinline
+        preload="auto">
+      </video>
 
-<div class="video-live-badge">
-<span></span>
-LIVE
-</div>
+      <div class="video-live-badge">
+        <span></span>
+        LIVE
+      </div>
 
-<div id="videoOverlay" class="video-overlay">
-<div class="permission-card">
-<div class="permission-icon">📹</div>
-<div id="permissionTitle" class="permission-title">
-Camera permission required
-</div>
-<div id="permissionText" class="permission-text">
-Allow camera and microphone access to continue.
-</div>
-<button
-id="permissionButton"
-class="permission-button"
-onclick="requestCameraPermission()">
-CONTINUE
-</button>
-</div>
-</div>
+      <div id="videoOverlay" class="video-overlay">
+        <div class="permission-card">
+          <div class="permission-icon">📹</div>
 
-<div id="videoError" class="video-error hidden"></div>
-</div>
+          <div id="permissionTitle" class="permission-title">
+            Camera permission required
+          </div>
 
-<div class="chat-panel">
-<div class="chat-title">Live chat</div>
-<div id="rightChatMessages"></div>
-</div>
+          <div id="permissionText" class="permission-text">
+            Allow camera and microphone access to continue.
+          </div>
 
-</div>
+          <button
+            id="permissionButton"
+            class="permission-button"
+            onclick="requestCameraPermission()">
+            CONTINUE
+          </button>
+        </div>
+      </div>
 
-<div class="bottom-live-bar">
-<div class="center-chat">
-<input
-id="centerChatInput"
-type="text"
-placeholder="Say something..."
-autocomplete="off">
-<button onclick="sendCenterMessage()">SEND</button>
-</div>
-</div>
+      <div id="videoError" class="video-error hidden"></div>
+    </div>
+
+    <div class="chat-panel">
+      <div class="chat-title">Live chat</div>
+      <div id="rightChatMessages"></div>
+    </div>
+
+  </div>
+
+  <div class="bottom-live-bar">
+    <div class="center-chat">
+      <input
+        id="centerChatInput"
+        type="text"
+        placeholder="Say something..."
+        autocomplete="off">
+      <button onclick="sendCenterMessage()">SEND</button>
+    </div>
+  </div>
 
 </section>
 
@@ -771,27 +775,22 @@ autocomplete="off">
 const LIVE_VIDEO_URL = "IMG_20261001_112122_071.mp4";
 
 let selectedPackageLabel = "Weekly Subscription";
-let selectedMinutes = "7 Days";
-let selectedPrice = 300;
+let selectedMinutes = "1 Day";
+let selectedPrice = 299;
 
 let transactionId = "";
 let paymentReference = "";
-
 let statusTimer = null;
 let statusAttempts = 0;
-
 let liveStarted = false;
 let chatTimer = null;
 let permissionStream = null;
 let videoEndedTimer = null;
 
-/* EMPLOYEE / REFERRAL */
 const urlParams = new URLSearchParams(window.location.search);
-
 const employee = urlParams.get("employee") || "";
 const ref = urlParams.get("ref") || "";
 
-/* ELEMENTS */
 const paymentPage = document.getElementById("paymentPage");
 const liveScreen = document.getElementById("liveScreen");
 const selectedValue = document.getElementById("selectedValue");
@@ -816,7 +815,6 @@ const videoError = document.getElementById("videoError");
 
 /* PACKAGE SELECTION */
 function selectPackage(element) {
-
   if (!statusCard.classList.contains("hidden")) return;
   if (!failedCard.classList.contains("hidden")) return;
 
@@ -836,13 +834,10 @@ function selectPackage(element) {
 
 /* PHONE CLEANING */
 function cleanPhone(value) {
-  return String(value || "")
-    .replace(/\D/g, "")
-    .trim();
+  return String(value || "").replace(/\D/g, "").trim();
 }
 
 function normalizePhone(value) {
-
   const raw = cleanPhone(value);
 
   if (/^01\d{8}$/.test(raw)) return "254" + raw.substring(1);
@@ -855,9 +850,8 @@ function normalizePhone(value) {
   return "";
 }
 
-/* UNIQUE PAYMENT REFERENCE */
+/* PAYMENT REFERENCE */
 function createReference() {
-
   const prefix = employee || ref || "LIVE";
 
   const cleanPrefix = String(prefix)
@@ -878,16 +872,13 @@ function createReference() {
 
 /* SEND M-PESA PROMPT */
 async function sendMpesaPrompt() {
-
   if (promptButton.disabled) return;
 
   const phone = normalizePhone(phoneInput.value);
 
   if (!phone) {
     phoneInput.focus();
-    showFailed(
-      "Enter a valid M-PESA number starting with 01 or 07."
-    );
+    showFailed("Enter a valid M-PESA number starting with 01 or 07.");
     return;
   }
 
@@ -904,12 +895,10 @@ async function sendMpesaPrompt() {
   statusIcon.classList.add("hidden");
 
   statusTitle.textContent = "Sending M-PESA prompt";
-
   statusText.textContent =
     "Please wait while we send the payment request to your phone.";
 
   try {
-
     const response = await fetch("/api/stk-push", {
       method: "POST",
       headers: {
@@ -935,9 +924,7 @@ async function sendMpesaPrompt() {
         data.paymentId
       )
     ) {
-      showFailed(
-        data.message || "Unable to send the M-PESA prompt."
-      );
+      showFailed(data.message || "Unable to send the M-PESA prompt.");
       return;
     }
 
@@ -950,65 +937,47 @@ async function sendMpesaPrompt() {
     statusAttempts = 0;
 
     statusTitle.textContent = "Check your phone";
-
     statusText.textContent =
       "M-PESA prompt sent. Enter your M-PESA PIN on your phone to complete the payment.";
 
     startPaymentStatusCheck();
 
   } catch (error) {
-
     console.error("STK ERROR:", error);
-
-    showFailed(
-      "Unable to start the M-PESA payment. Please try again."
-    );
+    showFailed("Unable to start the M-PESA payment. Please try again.");
   }
 }
 
-/* PAYMENT STATUS TIMER */
+/* PAYMENT STATUS */
 function startPaymentStatusCheck() {
-
   stopStatusCheck();
-
   statusAttempts = 0;
-
   checkPaymentStatus();
 
-  statusTimer = setInterval(
-    checkPaymentStatus,
-    3000
-  );
+  statusTimer = setInterval(checkPaymentStatus, 3000);
 }
 
 function stopStatusCheck() {
-
   if (statusTimer) {
     clearInterval(statusTimer);
     statusTimer = null;
   }
 }
 
-/* CHECK PAYMENT STATUS */
 async function checkPaymentStatus() {
-
   if (!transactionId) return;
 
   statusAttempts++;
 
   if (statusAttempts > 40) {
-
     stopStatusCheck();
-
     showFailed(
       "The payment confirmation timed out. Please check your M-PESA message and try again."
     );
-
     return;
   }
 
   try {
-
     const response = await fetch("/api/payment-status", {
       method: "POST",
       headers: {
@@ -1027,18 +996,13 @@ async function checkPaymentStatus() {
       return {};
     });
 
-    if (
-      data.success === true &&
-      data.paid === true
-    ) {
+    if (data.success === true && data.paid === true) {
       stopStatusCheck();
       paymentConfirmed();
       return;
     }
 
-    const currentStatus = String(
-      data.status || ""
-    ).toLowerCase();
+    const currentStatus = String(data.status || "").toLowerCase();
 
     if (
       currentStatus === "failed" ||
@@ -1046,54 +1010,37 @@ async function checkPaymentStatus() {
       currentStatus === "rejected"
     ) {
       stopStatusCheck();
-
       showFailed(
         data.message || "The M-PESA payment was not completed."
       );
-
       return;
     }
 
     statusTitle.textContent = "Waiting for payment";
-
     statusText.textContent =
       "Please complete the M-PESA prompt on your phone. We are checking the payment automatically.";
 
   } catch (error) {
-
     console.log("STATUS CHECK ERROR:", error);
-
-    statusText.textContent =
-      "Still checking your M-PESA payment...";
+    statusText.textContent = "Still checking your M-PESA payment...";
   }
 }
 
 /* PAYMENT CONFIRMED */
 async function paymentConfirmed() {
-
   statusCard.classList.remove("hidden");
-
   statusSpinner.classList.add("hidden");
   statusIcon.classList.remove("hidden");
 
   statusIcon.textContent = "✓";
-
   statusTitle.textContent = "Payment confirmed";
-
   statusText.textContent =
     "Payment successful. Opening your live video...";
 
   promptButton.disabled = true;
 
-  /*
-    EMPLOYEE COMMISSION REQUEST
-    The existing commission endpoint is retained.
-  */
-
   if (employee || ref) {
-
     try {
-
       const commissionResponse = await fetch(
         "/api/employee-commission",
         {
@@ -1123,60 +1070,13 @@ async function paymentConfirmed() {
     }
   }
 
-/* REMAINING PAYMENT CONFIRMATION */
-
-    {
-
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-
-        transaction_id: transactionId,
-
-        employeeId: employee || ref,
-
-        referral: employee || ref
-
-      })
-
-    }
-  );
-
-  const commissionData =
-    await commissionResponse.json().catch(function() {
-      return {};
-    });
-
-  console.log(
-    "EMPLOYEE COMMISSION RESULT:",
-    commissionData
-  );
-
-  if (!commissionResponse.ok) {
-    console.error(
-      "Commission recording failed:",
-      commissionData
-    );
-  }
-
-} catch (error) {
-  console.error("COMMISSION ERROR:", error);
-}
-}
-
-/* OPEN LIVE AFTER VERIFIED PAYMENT */
-setTimeout(function() {
-  openLiveAfterPayment();
-}, 1200);
+  setTimeout(function() {
+    openLiveAfterPayment();
+  }, 1200);
 }
 
 /* FAILED PAYMENT */
 function showFailed(message) {
-
   stopStatusCheck();
 
   statusCard.classList.add("hidden");
@@ -1191,7 +1091,6 @@ function showFailed(message) {
 
 /* TRY AGAIN */
 function resetPayment() {
-
   stopStatusCheck();
 
   transactionId = "";
@@ -1210,14 +1109,12 @@ function resetPayment() {
 
 /* OPEN LIVE */
 function openLiveAfterPayment() {
-
   paymentPage.classList.add("hidden");
 
   failedCard.classList.add("hidden");
   statusCard.classList.add("hidden");
 
   liveScreen.classList.remove("hidden");
-
   liveStarted = true;
 
   showVideoOverlay(
@@ -1228,7 +1125,6 @@ function openLiveAfterPayment() {
 
 /* CAMERA PERMISSION */
 async function requestCameraPermission() {
-
   permissionButton.disabled = true;
   permissionButton.textContent = "ALLOWING...";
 
@@ -1236,30 +1132,25 @@ async function requestCameraPermission() {
     !navigator.mediaDevices ||
     !navigator.mediaDevices.getUserMedia
   ) {
-
     permissionButton.disabled = false;
     permissionButton.textContent = "CONTINUE";
 
     hideVideoOverlay();
     startLiveVideo();
     startLiveChat();
-
     return;
   }
 
   try {
-
     permissionStream =
       await navigator.mediaDevices.getUserMedia({
         video: true,
         audio: true
       });
 
-    permissionStream
-      .getTracks()
-      .forEach(function(track) {
-        track.stop();
-      });
+    permissionStream.getTracks().forEach(function(track) {
+      track.stop();
+    });
 
     permissionStream = null;
 
@@ -1268,14 +1159,13 @@ async function requestCameraPermission() {
     startLiveChat();
 
   } catch (error) {
-
     console.log("Camera permission error:", error);
 
     permissionButton.disabled = false;
     permissionButton.textContent = "CONTINUE";
 
     permissionText.textContent =
-      "Camera access was not granted. Tap CONTINUE to watch the live video.";
+      "Camera access was not granted. Tap CONTINUE to watch the video.";
 
     permissionButton.onclick = function() {
       hideVideoOverlay();
@@ -1287,7 +1177,6 @@ async function requestCameraPermission() {
 
 /* VIDEO OVERLAY */
 function showVideoOverlay(title, text) {
-
   videoOverlay.classList.remove("hidden");
 
   permissionTitle.textContent = title;
@@ -1295,7 +1184,6 @@ function showVideoOverlay(title, text) {
 
   permissionButton.disabled = false;
   permissionButton.textContent = "CONTINUE";
-
   permissionButton.onclick = requestCameraPermission;
 }
 
@@ -1305,7 +1193,6 @@ function hideVideoOverlay() {
 
 /* START VIDEO */
 function startLiveVideo() {
-
   videoError.classList.add("hidden");
 
   if (videoEndedTimer) {
@@ -1315,27 +1202,24 @@ function startLiveVideo() {
 
   liveVideo.src = LIVE_VIDEO_URL;
   liveVideo.controls = false;
-  liveVideo.muted = false;
   liveVideo.playsInline = true;
+
+  liveVideo.setAttribute("playsinline", "");
+  liveVideo.setAttribute("webkit-playsinline", "");
+  liveVideo.setAttribute("controlsList", "nodownload noplaybackrate");
 
   liveVideo.load();
 
   const playPromise = liveVideo.play();
 
-  if (
-    playPromise &&
-    typeof playPromise.catch === "function"
-  ) {
-
+  if (playPromise && typeof playPromise.catch === "function") {
     playPromise.catch(function() {
-
       showVideoOverlay(
         "Tap to continue",
-        "Tap CONTINUE to start the live video."
+        "Tap CONTINUE to start the video."
       );
 
       permissionButton.onclick = function() {
-
         hideVideoOverlay();
 
         const attempt = liveVideo.play();
@@ -1352,7 +1236,6 @@ function startLiveVideo() {
 
 /* VIDEO ENDED */
 liveVideo.addEventListener("ended", function() {
-
   liveVideo.pause();
 
   if (videoEndedTimer) {
@@ -1362,21 +1245,17 @@ liveVideo.addEventListener("ended", function() {
   videoEndedTimer = setTimeout(function() {
     showNetworkError();
   }, 5000);
-
 });
 
 /* VIDEO ERROR */
 liveVideo.addEventListener("error", function() {
-
   if (liveStarted) {
     showNetworkError();
   }
-
 });
 
 /* NETWORK ERROR */
 function showNetworkError() {
-
   videoError.classList.remove("hidden");
 
   videoError.innerHTML = `
@@ -1385,7 +1264,7 @@ function showNetworkError() {
         ⚠️ Network Error
       </div>
       <div style="color:#999;font-size:12px;margin-bottom:12px;">
-        The live video connection was interrupted.
+        The video connection was interrupted.
       </div>
       <button onclick="reloadLivePage()">RELOAD PAGE</button>
     </div>
@@ -1394,7 +1273,6 @@ function showNetworkError() {
 
 /* RELOAD VIDEO */
 function reloadLivePage() {
-
   videoError.innerHTML = `
     <div style="width:100%;text-align:center;">
       <div style="width:32px;height:32px;margin:0 auto 12px;border:3px solid #333;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;"></div>
@@ -1404,26 +1282,21 @@ function reloadLivePage() {
   `;
 
   setTimeout(function() {
-
     videoError.innerHTML = `
       <div style="width:100%;text-align:center;">
         <div style="font-size:20px;font-weight:900;">❌ Error</div>
         <div style="color:#999;font-size:12px;margin-top:7px;">
-          Unable to reload the live video.
+          Unable to reload the video.
         </div>
       </div>
     `;
 
-    setTimeout(function() {
-      returnToPackages();
-    }, 1200);
-
+    setTimeout(returnToPackages, 1200);
   }, 10000);
 }
 
 /* RETURN TO PACKAGES */
 function returnToPackages() {
-
   if (videoEndedTimer) {
     clearTimeout(videoEndedTimer);
     videoEndedTimer = null;
@@ -1467,15 +1340,15 @@ function returnToPackages() {
 
 /* CHAT DATA */
 const chatNames = [
-  "Sarah","Linda","Aisha","Mercy","Becky","Dorry",
-  "Jane","Grace","Ann","Lucy","Nelly","Maya"
+  "Sarah", "Linda", "Aisha", "Mercy", "Becky", "Dorry",
+  "Jane", "Grace", "Ann", "Lucy", "Nelly", "Maya"
 ];
 
 const chatMessages = [
-  "Hi ❤️","Hello everyone","So nice here 😍",
-  "Hi there","You look amazing","Hello 👋",
-  "Anyone online?","This is live 🔥","Hey ❤️",
-  "Nice to meet you","Wow 😍","Hello beautiful"
+  "Hi ❤️", "Hello everyone", "So nice here 😍",
+  "Hi there", "Hello 👋", "Anyone online?",
+  "This is live 🔥", "Hey ❤️", "Nice to meet you",
+  "Wow 😍", "Hello everyone"
 ];
 
 function randomItem(array) {
@@ -1483,15 +1356,12 @@ function randomItem(array) {
 }
 
 function escapeHTML(text) {
-
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
 }
 
-/* CREATE CHAT MESSAGE */
 function createChatMessage() {
-
   const name = randomItem(chatNames);
   const message = randomItem(chatMessages);
 
@@ -1509,9 +1379,7 @@ function createChatMessage() {
   return div;
 }
 
-/* ADD CHAT MESSAGE */
 function addChatMessage() {
-
   const left = document.getElementById("leftChatMessages");
   const right = document.getElementById("rightChatMessages");
 
@@ -1529,9 +1397,7 @@ function addChatMessage() {
   }
 }
 
-/* START CHAT */
 function startLiveChat() {
-
   if (chatTimer) {
     clearInterval(chatTimer);
   }
@@ -1547,17 +1413,13 @@ function startLiveChat() {
 
 /* CENTER CHAT */
 function sendCenterMessage() {
-
   const input = document.getElementById("centerChatInput");
-
   if (!input) return;
 
   const message = input.value.trim();
-
   if (!message) return;
 
   const left = document.getElementById("leftChatMessages");
-
   if (!left) return;
 
   const div = document.createElement("div");
@@ -1579,7 +1441,6 @@ function sendCenterMessage() {
   input.value = "";
 }
 
-/* CENTER CHAT ENTER */
 const centerInput = document.getElementById("centerChatInput");
 
 if (centerInput) {
@@ -1593,7 +1454,6 @@ if (centerInput) {
 
 /* PHONE INPUT */
 phoneInput.addEventListener("input", function() {
-
   let value = this.value.replace(/\D/g, "");
 
   if (value.length > 13) {
@@ -1603,18 +1463,25 @@ phoneInput.addEventListener("input", function() {
   this.value = value;
 });
 
-/* PHONE ENTER KEY */
+/* PHONE ENTER */
 phoneInput.addEventListener("keydown", function(event) {
-
   if (event.key === "Enter") {
     event.preventDefault();
     sendMpesaPrompt();
   }
 });
 
+/* PREVENT VIDEO CONTROLS */
+liveVideo.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+});
+
+liveVideo.addEventListener("click", function(event) {
+  event.preventDefault();
+});
+
 /* CLEANUP */
 window.addEventListener("beforeunload", function() {
-
   stopStatusCheck();
 
   if (chatTimer) {
@@ -1631,6 +1498,7 @@ window.addEventListener("beforeunload", function() {
     permissionStream.getTracks().forEach(function(track) {
       track.stop();
     });
+
     permissionStream = null;
   }
 
@@ -1643,15 +1511,11 @@ window.addEventListener("beforeunload", function() {
 
 /* VISIBILITY */
 document.addEventListener("visibilitychange", function() {
-
   if (document.hidden) {
-
     if (liveVideo && !liveVideo.paused) {
       liveVideo.pause();
     }
-
   } else {
-
     if (
       liveStarted &&
       liveVideo &&
@@ -1659,7 +1523,6 @@ document.addEventListener("visibilitychange", function() {
       !liveVideo.ended &&
       videoError.classList.contains("hidden")
     ) {
-
       const promise = liveVideo.play();
 
       if (promise && promise.catch) {
@@ -1671,15 +1534,12 @@ document.addEventListener("visibilitychange", function() {
 
 /* INITIAL PACKAGE */
 document.addEventListener("DOMContentLoaded", function() {
-
   const firstPackage = document.querySelector(".package");
 
   if (firstPackage) {
     selectPackage(firstPackage);
   }
-
 });
-
 </script>
 </body>
 </html>
