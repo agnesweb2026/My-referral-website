@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mautamu Data | PayPal Test</title>
+
+<title>Mautamu Data - PayPal Checkout</title>
 
 <style>
 * {
@@ -13,10 +13,10 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #080808;
+  background: #050505;
   color: white;
   font-family: Arial, sans-serif;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,39 +26,36 @@ body {
 .container {
   width: 100%;
   max-width: 420px;
-  background: #171717;
+  background: #151515;
   border: 1px solid #333;
   border-radius: 18px;
-  padding: 25px;
+  padding: 28px 20px;
   text-align: center;
 }
 
-h1 {
+h2 {
   margin-top: 0;
 }
 
 .price {
-  font-size: 32px;
+  font-size: 35px;
   font-weight: bold;
-  margin: 20px 0;
-}
-
-.note {
-  color: #aaa;
-  font-size: 13px;
-  margin-bottom: 20px;
+  margin: 22px 0;
 }
 
 #paypal-button-container {
-  margin-top: 20px;
+  margin-top: 25px;
 }
 
-#message {
-  margin-top: 18px;
+#status {
+  margin-top: 20px;
   font-size: 14px;
   color: #ddd;
+  line-height: 1.5;
 }
 </style>
+
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_LIVE_CLIENT_ID&currency=USD&intent=capture"></script>
 
 </head>
 
@@ -66,35 +63,27 @@ h1 {
 
 <div class="container">
 
-  <h1>Mautamu Data</h1>
+  <h2>MAUTAMU DATA</h2>
 
-  <p>Software subscription test checkout</p>
+  <p>Digital subscription checkout</p>
 
-  <div class="price">$4.00</div>
-
-  <p class="note">
-    PayPal Sandbox test payment.
-    No real money will be charged.
-  </p>
+  <div class="price">$4.00 USD</div>
 
   <div id="paypal-button-container"></div>
 
-  <div id="message">
-    Waiting for PayPal...
-  </div>
+  <p id="status">Choose PayPal to continue.</p>
 
 </div>
 
-<script src="https://www.paypal.com/sdk/js?client-id=YOUR_SANDBOX_CLIENT_ID&currency=USD&intent=capture"></script>
-
 <script>
-const message = document.getElementById("message");
+
+const statusBox = document.getElementById("status");
 
 paypal.Buttons({
 
-  createOrder: async function() {
+  createOrder: async function () {
 
-    message.textContent = "Creating order...";
+    statusBox.textContent = "Creating your order...";
 
     const response = await fetch("/api/paypal/create-order", {
       method: "POST",
@@ -107,15 +96,15 @@ paypal.Buttons({
     const data = await response.json();
 
     if (!response.ok || !data.id) {
-      throw new Error("Could not create order");
+      throw new Error(data.error || "Order creation failed");
     }
 
     return data.id;
   },
 
-  onApprove: async function(data) {
+  onApprove: async function (data) {
 
-    message.textContent = "Processing test payment...";
+    statusBox.textContent = "Verifying payment...";
 
     const response = await fetch("/api/paypal/capture-order", {
       method: "POST",
@@ -130,23 +119,29 @@ paypal.Buttons({
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      message.textContent = "Payment verification failed.";
+      statusBox.textContent =
+        "Payment verification failed. Please contact support.";
       return;
     }
 
-    message.textContent = "Sandbox payment completed successfully!";
+    statusBox.textContent =
+      "Payment completed successfully. Transaction: " +
+      result.transactionId;
+
   },
 
-  onCancel: function() {
-    message.textContent = "Payment cancelled.";
+  onCancel: function () {
+    statusBox.textContent = "Payment cancelled.";
   },
 
-  onError: function(error) {
+  onError: function (error) {
     console.error(error);
-    message.textContent = "PayPal checkout error. Please try again.";
+    statusBox.textContent =
+      "PayPal checkout error. Please try again.";
   }
 
 }).render("#paypal-button-container");
+
 </script>
 
 </body>
