@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mautamu Data | PayPal Test</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.note {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+#paypal-button-container {
+  margin-top: 20px;
+}
+
+#message {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Mautamu Data</h1>
+
+  <p>Software subscription test checkout</p>
+
+  <div class="price">$4.00</div>
+
+  <p class="note">
+    PayPal Sandbox test payment.
+    No real money will be charged.
+  </p>
+
+  <div id="paypal-button-container"></div>
+
+  <div id="message">
+    Waiting for PayPal...
+  </div>
+
+</div>
+
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_SANDBOX_CLIENT_ID&currency=USD&intent=capture"></script>
+
+<script>
+const message = document.getElementById("message");
+
+paypal.Buttons({
+
+  createOrder: async function() {
+
+    message.textContent = "Creating order...";
+
+    const response = await fetch("/api/paypal/create-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.id) {
+      throw new Error("Could not create order");
+    }
+
+    return data.id;
+  },
+
+  onApprove: async function(data) {
+
+    message.textContent = "Processing test payment...";
+
+    const response = await fetch("/api/paypal/capture-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        orderID: data.orderID
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      message.textContent = "Payment verification failed.";
+      return;
+    }
+
+    message.textContent = "Sandbox payment completed successfully!";
+  },
+
+  onCancel: function() {
+    message.textContent = "Payment cancelled.";
+  },
+
+  onError: function(error) {
+    console.error(error);
+    message.textContent = "PayPal checkout error. Please try again.";
+  }
+
+}).render("#paypal-button-container");
+</script>
+
+</body>
+</html>
