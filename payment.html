@@ -333,6 +333,244 @@ button{cursor:pointer}
  .minutes{font-size:21px}
  .price{font-size:18px}
 }
+ 
+/* PREMIUM STREAMING PAYMENT DESIGN */
+:root{
+  color-scheme:dark;
+  --green:#20e879;
+  --gold:#ffc45c;
+}
+
+html,body{
+  background:#07090d;
+}
+
+.page{
+  padding:25px 13px 42px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(32,232,121,.16),transparent 43%),
+    linear-gradient(180deg,#090d12,#050609);
+}
+
+.wrap{max-width:560px}
+
+.header{
+  padding:25px 17px 21px;
+  margin-bottom:24px;
+  border:1px solid #29332f;
+  border-radius:24px;
+  background:linear-gradient(145deg,#1b2525,#0c1116);
+  box-shadow:0 15px 35px #0008;
+}
+
+.header h1{
+  font-size:29px;
+  letter-spacing:1px;
+  color:#dffff0;
+}
+
+.header p{color:#a5b1ba}
+
+.secure{
+  border:1px solid #245a40;
+  background:#10251b;
+  color:#8cf3b8;
+  font-weight:bold;
+}
+
+.packages{gap:12px}
+
+.package{
+  min-height:155px;
+  padding:19px 12px;
+  border:1px solid #29333e;
+  border-radius:20px;
+  background:linear-gradient(145deg,#202a35,#10151c);
+  box-shadow:0 10px 25px #0005;
+}
+
+.package.selected{
+  border:2px solid var(--green);
+  background:linear-gradient(145deg,#173426,#101b20);
+  box-shadow:0 0 20px #20e87922;
+}
+
+.badge{
+  top:10px;
+  right:9px;
+  padding:5px 8px;
+  border-radius:7px;
+  background:#234735;
+  color:#a9f8c8;
+  font-size:9px;
+}
+
+.minutes{
+  margin-top:13px;
+  color:white;
+  font-size:23px;
+}
+
+.label{
+  margin-top:6px;
+  color:#a6b0bc;
+  font-size:11px;
+}
+
+.price{
+  margin-top:15px;
+  color:white;
+  font-size:21px;
+}
+
+.select-text{
+  color:#87949f;
+  font-size:10px;
+}
+
+.package.selected .select-text{
+  color:var(--green);
+}
+
+/* GOLD PREMIUM PACKAGE */
+.package.monthly{
+  overflow:hidden;
+  border:1px solid #a77a39;
+  background:linear-gradient(145deg,#302316,#11171c);
+  box-shadow:0 10px 25px #0005;
+  animation:none;
+}
+
+.package.monthly::before,
+.package.monthly::after{
+  display:none;
+}
+
+.package.monthly .badge{
+  background:linear-gradient(90deg,#ffe4a5,#ffb94f);
+  color:#39240b;
+}
+
+.package.monthly .minutes,
+.package.monthly .price{
+  color:#ffe0a0;
+  text-shadow:none;
+}
+
+.package.monthly .label,
+.package.monthly .select-text{
+  color:#c7ad82;
+}
+
+.package.monthly.selected{
+  border:2px solid var(--gold);
+  box-shadow:0 0 20px #ffc45c22;
+}
+
+.selected-box{
+  margin-top:18px;
+  padding:19px;
+  border:1px solid #24533b;
+  border-radius:20px;
+  background:linear-gradient(145deg,#14271e,#101820);
+}
+
+.selected-title{
+  color:#91b6a0;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
+.selected-value{
+  color:#e6fff0;
+  font-size:20px;
+  margin-top:8px;
+}
+
+.payment-card{
+  margin-top:15px;
+  padding:22px 18px;
+  border:1px solid #293642;
+  border-radius:22px;
+  background:linear-gradient(145deg,#19232d,#0d1218);
+  box-shadow:0 15px 35px #0006;
+}
+
+.payment-title{
+  color:white;
+  font-size:21px;
+}
+
+.payment-subtitle{
+  color:#a4afba;
+  line-height:1.6;
+}
+
+.phone-label{
+  color:#dce5eb;
+  margin-top:20px;
+}
+
+.phone-input{
+  min-height:53px;
+  border:1px solid #35434d;
+  border-radius:14px;
+  background:#080e13;
+  color:white;
+}
+
+.phone-input:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #20e87920;
+}
+
+.phone-hint{color:#84919d}
+
+.prompt-button{
+  min-height:55px;
+  border-radius:15px;
+  background:linear-gradient(100deg,#16b95e,#20e879);
+  color:#04140b;
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:.4px;
+  box-shadow:0 8px 22px #20e87925;
+}
+
+.status-card,
+.failed-card{
+  border:1px solid #293642;
+  border-radius:21px;
+  background:linear-gradient(145deg,#19232d,#0d1218);
+}
+
+.status-text,
+.failed-text{color:#a4afba}
+
+.status-icon{
+  color:var(--green);
+  background:#173426;
+}
+
+.spinner{
+  border-color:#293642;
+  border-top-color:var(--green);
+}
+
+.retry-button{
+  background:#202b35;
+  color:white;
+  border:1px solid #394651;
+}
+
+@media(max-width:500px){
+  .page{padding:18px 11px 32px}
+  .header{padding:22px 14px}
+  .package{min-height:150px;padding:17px 10px}
+  .payment-card{padding:20px 15px}
+}
+
 </style>
 </head>
 
