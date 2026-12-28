@@ -1,88 +1,88 @@
-
 const PAYPAL_API = "https://api-m.paypal.com";
+
+async function getAccessToken() {
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const secret = process.env.PAYPAL_CLIENT_SECRET;
+
+  if (!clientId || !secret) {
+    throw new Error("PayPal credentials are missing");
+  }
+
+  const auth = Buffer.from(`${clientId}:${secret}`).toString("base64");
+
+  const response = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "grant_type=client_credentials"
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error("PayPal authentication failed");
+  }
+
+  return data.access_token;
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const clientId = process.env.PAYPAL_CLIENT_ID;
-  const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
-  const amount = process.env.PAYPAL_AMOUNT_USD;
-
-  if (!clientId || !clientSecret || !amount) {
-    return res.status(500).json({
-      error: "PayPal configuration is incomplete"
-    });
-  }
-
-  if (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) {
-    return res.status(500).json({
-      error: "Invalid payment amount"
-    });
-  }
-
   try {
-    const auth = Buffer.from(
-      `${clientId}:${clientSecret}`
-    ).toString("base64");
+    const amount = process.env.PAYPAL_AMOUNT_USD;
 
-    const tokenResponse = await fetch(
-      `${PAYPAL_API}/v1/oauth2/token`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Basic ${auth}`,
-          "Content-Type": "application/x-www-form-urlencoded"
-        },
-        body: "grant_type=client_credentials"
-      }
-    );
-
-    const tokenData = await tokenResponse.json();
-
-    if (!tokenResponse.ok) {
-      return res.status(502).json({
-        error: "PayPal authentication failed"
+    if (!amount || !/^\d+\.\d{2}$/.test(amount)) {
+      return res.status(500).json({
+        error: "Invalid server payment amount"
       });
     }
 
-    const orderResponse = await fetch(
+    const token = await getAccessToken();
+
+    const response = await fetch(
       `${PAYPAL_API}/v2/checkout/orders`,
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${tokenData.access_token}`,
+          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           intent: "CAPTURE",
-          purchase_units: [{
-            description: "Mautamu Data - 1-minute access",
-            amount: {
-              currency_code: "USD",
-              value: amount
+          purchase_units: [
+            {
+              description: "Mautamu Data digital subscription",
+              amount: {
+                currency_code: "USD",
+                value: amount
+              }
             }
-          }]
+          ]
         })
       }
     );
 
-    const orderData = await orderResponse.json();
+    const data = await response.json();
 
-    if (!orderResponse.ok) {
-      return res.status(502).json({
-        error: "PayPal could not create the order"
+    if (!response.ok) {
+      return res.status(400).json({
+        error: "Could not create PayPal order",
+        details: data
       });
     }
 
     return res.status(200).json({
-      id: orderData.id
+      id: data.id
     });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Server error creating PayPal order"
+      error: error.message
     });
   }
 }
