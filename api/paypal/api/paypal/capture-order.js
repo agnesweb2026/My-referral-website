@@ -1,5 +1,4 @@
-
-const PAYPAL_API = "https://api-m.sandbox.paypal.com";
+const PAYPAL_API = "https://api-m.paypal.com";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -10,23 +9,24 @@ export default async function handler(req, res) {
 
   const { orderID } = req.body || {};
 
-  if (!orderID || typeof orderID !== "string") {
+  if (!orderID || !/^[A-Z0-9]{10,36}$/.test(orderID)) {
     return res.status(400).json({
-      error: "Valid orderID is required"
+      error: "Invalid order ID"
     });
   }
 
   const clientId = process.env.PAYPAL_CLIENT_ID;
   const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+  const expectedAmount = process.env.PAYPAL_AMOUNT_USD;
 
-  if (!clientId || !clientSecret) {
+  if (!clientId || !clientSecret || !expectedAmount) {
     return res.status(500).json({
-      error: "PayPal credentials are missing"
+      error: "PayPal configuration missing"
     });
   }
 
   try {
-    const auth = Buffer.from(
+    const credentials = Buffer.from(
       `${clientId}:${clientSecret}`
     ).toString("base64");
 
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       {
         method: "POST",
         headers: {
-          Authorization: `Basic ${auth}`,
+          Authorization: `Basic ${credentials}`,
           "Content-Type": "application/x-www-form-urlencoded"
         },
         body: "grant_type=client_credentials"
@@ -57,7 +57,8 @@ export default async function handler(req, res) {
         headers: {
           Authorization: `Bearer ${tokenData.access_token}`,
           "Content-Type": "application/json"
-        }
+        },
+        body: "{}"
       }
     );
 
@@ -65,19 +66,34 @@ export default async function handler(req, res) {
 
     if (!captureResponse.ok) {
       return res.status(502).json({
-        error: "PayPal capture failed"
+        error: "Payment capture failed"
+      });
+    }
+
+    const purchaseUnit = captureData.purchase_units?.[0];
+    const capture = purchaseUnit?.payments?.captures?.[0];
+
+    if (
+      captureData.status !== "COMPLETED" ||
+      capture?.status !== "COMPLETED" ||
+      capture?.amount?.currency_code !== "USD" ||
+      capture?.amount?.value !== expectedAmount
+    ) {
+      return res.status(400).json({
+        error: "Payment not verified"
       });
     }
 
     return res.status(200).json({
-      status: captureData.status,
-      orderID: captureData.id
+      success: true,
+      status: "COMPLETED",
+      orderID: captureData.id,
+      captureID: capture.id
     });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Server error while capturing order"
+      error: "Server error"
     });
   }
 }
-
