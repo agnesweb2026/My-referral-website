@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +41,8 @@ button{cursor:pointer}
  background:linear-gradient(145deg,#171717,#0c0c0c);
  overflow:hidden;transition:.2s ease
 }
- /* BURNING MONTHLY PACKAGE — DESIGN A */
+
+/* BURNING MONTHLY PACKAGE — DESIGN A */
 .package.monthly{
   z-index:1;
   overflow:visible;
@@ -131,7 +133,8 @@ button{cursor:pointer}
   .package.monthly::after{
     animation:none!important;
   }
- }
+}
+
 .package:active{transform:scale(.97)}
 .package.selected{
  border:2px solid #fff;
@@ -570,7 +573,6 @@ html,body{
   .package{min-height:150px;padding:17px 10px}
   .payment-card{padding:20px 15px}
 }
-
 </style>
 </head>
 
@@ -617,23 +619,23 @@ html,body{
        data-duration="45"
        data-price="99"
        onclick="selectPackage(this)">
-    <div class="minutes"> 60 minutes</div>
+    <div class="minutes">60 minutes</div>
     <div class="label">active for 60 minutes</div>
     <div class="price">KSh 99</div>
     <div class="select-text">Tap to select</div>
   </div>
 
-<div class="package monthly"
-     data-label="Monthly Subscription"
-     data-duration="30 Days"
-     data-price="399"
-     onclick="selectPackage(this)">
-  <div class="badge">HOT DEAL</div>
-  <div class="minutes">2 days</div>
-  <div class="label">48 hours SUBSCRIPTION</div>
-  <div class="price">KSh 399</div>
-  <div class="select-text">Tap to select</div>
-</div>
+  <div class="package monthly"
+       data-label="Monthly Subscription"
+       data-duration="30 Days"
+       data-price="399"
+       onclick="selectPackage(this)">
+    <div class="badge">HOT DEAL</div>
+    <div class="minutes">2 days</div>
+    <div class="label">48 hours SUBSCRIPTION</div>
+    <div class="price">KSh 399</div>
+    <div class="select-text">Tap to select</div>
+  </div>
 
 <div class="selected-box">
   <div class="selected-title">SELECTED PACKAGE</div>
@@ -766,7 +768,7 @@ autocomplete="off">
 </section>
 
 <script>
- const LIVE_VIDEO_URL = "IMG_20261001_112122_071.mp4";
+const LIVE_VIDEO_URL = "IMG_20261001_112122_071.mp4";
 
 let selectedPackageLabel = "Weekly Subscription";
 let selectedMinutes = "7 Days";
@@ -784,14 +786,12 @@ let permissionStream = null;
 let videoEndedTimer = null;
 
 /* EMPLOYEE / REFERRAL */
-
 const urlParams = new URLSearchParams(window.location.search);
 
 const employee = urlParams.get("employee") || "";
 const ref = urlParams.get("ref") || "";
 
 /* ELEMENTS */
-
 const paymentPage = document.getElementById("paymentPage");
 const liveScreen = document.getElementById("liveScreen");
 const selectedValue = document.getElementById("selectedValue");
@@ -815,7 +815,6 @@ const permissionButton = document.getElementById("permissionButton");
 const videoError = document.getElementById("videoError");
 
 /* PACKAGE SELECTION */
-
 function selectPackage(element) {
 
   if (!statusCard.classList.contains("hidden")) return;
@@ -836,7 +835,6 @@ function selectPackage(element) {
 }
 
 /* PHONE CLEANING */
-
 function cleanPhone(value) {
   return String(value || "")
     .replace(/\D/g, "")
@@ -847,35 +845,17 @@ function normalizePhone(value) {
 
   const raw = cleanPhone(value);
 
-  if (/^01\d{8}$/.test(raw)) {
-    return "254" + raw.substring(1);
-  }
-
-  if (/^07\d{8}$/.test(raw)) {
-    return "254" + raw.substring(1);
-  }
-
-  if (/^2541\d{8}$/.test(raw)) {
-    return raw;
-  }
-
-  if (/^2547\d{8}$/.test(raw)) {
-    return raw;
-  }
-
-  if (/^1\d{8}$/.test(raw)) {
-    return "254" + raw;
-  }
-
-  if (/^7\d{8}$/.test(raw)) {
-    return "254" + raw;
-  }
+  if (/^01\d{8}$/.test(raw)) return "254" + raw.substring(1);
+  if (/^07\d{8}$/.test(raw)) return "254" + raw.substring(1);
+  if (/^2541\d{8}$/.test(raw)) return raw;
+  if (/^2547\d{8}$/.test(raw)) return raw;
+  if (/^1\d{8}$/.test(raw)) return "254" + raw;
+  if (/^7\d{8}$/.test(raw)) return "254" + raw;
 
   return "";
 }
 
 /* UNIQUE PAYMENT REFERENCE */
-
 function createReference() {
 
   const prefix = employee || ref || "LIVE";
@@ -897,7 +877,6 @@ function createReference() {
 }
 
 /* SEND M-PESA PROMPT */
-
 async function sendMpesaPrompt() {
 
   if (promptButton.disabled) return;
@@ -906,11 +885,9 @@ async function sendMpesaPrompt() {
 
   if (!phone) {
     phoneInput.focus();
-
     showFailed(
       "Enter a valid M-PESA number starting with 01 or 07."
     );
-
     return;
   }
 
@@ -934,19 +911,15 @@ async function sendMpesaPrompt() {
   try {
 
     const response = await fetch("/api/stk-push", {
-
       method: "POST",
-
       headers: {
         "Content-Type": "application/json"
       },
-
       body: JSON.stringify({
         phone: phone,
         amount: selectedPrice,
         reference: reference
       })
-
     });
 
     const data = await response.json().catch(function() {
@@ -962,11 +935,9 @@ async function sendMpesaPrompt() {
         data.paymentId
       )
     ) {
-
       showFailed(
         data.message || "Unable to send the M-PESA prompt."
       );
-
       return;
     }
 
@@ -992,12 +963,10 @@ async function sendMpesaPrompt() {
     showFailed(
       "Unable to start the M-PESA payment. Please try again."
     );
-
   }
 }
 
 /* PAYMENT STATUS TIMER */
-
 function startPaymentStatusCheck() {
 
   stopStatusCheck();
@@ -1021,7 +990,6 @@ function stopStatusCheck() {
 }
 
 /* CHECK PAYMENT STATUS */
-
 async function checkPaymentStatus() {
 
   if (!transactionId) return;
@@ -1042,27 +1010,17 @@ async function checkPaymentStatus() {
   try {
 
     const response = await fetch("/api/payment-status", {
-
       method: "POST",
-
       headers: {
         "Content-Type": "application/json"
       },
-
       body: JSON.stringify({
-
         transaction_id: transactionId,
-
         transaction_request_id: transactionId,
-
         reference: paymentReference,
-
         employee: employee,
-
         ref: ref
-
       })
-
     });
 
     const data = await response.json().catch(function() {
@@ -1073,11 +1031,8 @@ async function checkPaymentStatus() {
       data.success === true &&
       data.paid === true
     ) {
-
       stopStatusCheck();
-
       paymentConfirmed();
-
       return;
     }
 
@@ -1090,7 +1045,6 @@ async function checkPaymentStatus() {
       currentStatus === "cancelled" ||
       currentStatus === "rejected"
     ) {
-
       stopStatusCheck();
 
       showFailed(
@@ -1111,12 +1065,10 @@ async function checkPaymentStatus() {
 
     statusText.textContent =
       "Still checking your M-PESA payment...";
-
   }
 }
 
 /* PAYMENT CONFIRMED */
-
 async function paymentConfirmed() {
 
   statusCard.classList.remove("hidden");
@@ -1145,23 +1097,17 @@ async function paymentConfirmed() {
       const commissionResponse = await fetch(
         "/api/employee-commission",
         {
-
           method: "POST",
-
           headers: {
             "Content-Type": "application/json"
           },
-
           body: JSON.stringify({
-
-            transaction_id: transactionId,
-
-            employeeId: employee || ref,
-
-            referral: employee || ref
-
+            employee: employee,
+            ref: ref,
+            amount: selectedPrice,
+            reference: paymentReference,
+            transaction_id: transactionId
           })
-
         }
       );
 
@@ -1170,36 +1116,65 @@ async function paymentConfirmed() {
           return {};
         });
 
-      console.log(
-        "EMPLOYEE COMMISSION RESULT:",
-        commissionData
-      );
-
-      if (!commissionResponse.ok) {
-
-        console.error(
-          "Commission recording failed:",
-          commissionData
-        );
-
-      }
+      console.log("COMMISSION RESPONSE:", commissionData);
 
     } catch (error) {
-
-      console.error("COMMISSION ERROR:", error);
-
+      console.log("COMMISSION ERROR:", error);
     }
   }
 
-  /* OPEN LIVE AFTER VERIFIED PAYMENT */
+/* REMAINING PAYMENT CONFIRMATION */
 
-  setTimeout(function() {
-    openLiveAfterPayment();
-  }, 1200);
+    {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+
+        transaction_id: transactionId,
+
+        employeeId: employee || ref,
+
+        referral: employee || ref
+
+      })
+
+    }
+  );
+
+  const commissionData =
+    await commissionResponse.json().catch(function() {
+      return {};
+    });
+
+  console.log(
+    "EMPLOYEE COMMISSION RESULT:",
+    commissionData
+  );
+
+  if (!commissionResponse.ok) {
+    console.error(
+      "Commission recording failed:",
+      commissionData
+    );
+  }
+
+} catch (error) {
+  console.error("COMMISSION ERROR:", error);
+}
+}
+
+/* OPEN LIVE AFTER VERIFIED PAYMENT */
+setTimeout(function() {
+  openLiveAfterPayment();
+}, 1200);
 }
 
 /* FAILED PAYMENT */
-
 function showFailed(message) {
 
   stopStatusCheck();
@@ -1211,13 +1186,10 @@ function showFailed(message) {
     message || "We could not confirm your M-PESA payment.";
 
   promptButton.disabled = false;
-
-  promptButton.textContent =
-    "💳 SEND M-PESA PROMPT";
+  promptButton.textContent = "💳 SEND M-PESA PROMPT";
 }
 
 /* TRY AGAIN */
-
 function resetPayment() {
 
   stopStatusCheck();
@@ -1230,16 +1202,13 @@ function resetPayment() {
   failedCard.classList.add("hidden");
 
   promptButton.disabled = false;
-
-  promptButton.textContent =
-    "💳 SEND M-PESA PROMPT";
+  promptButton.textContent = "💳 SEND M-PESA PROMPT";
 
   phoneInput.value = "";
   phoneInput.focus();
 }
 
 /* OPEN LIVE */
-
 function openLiveAfterPayment() {
 
   paymentPage.classList.add("hidden");
@@ -1256,8 +1225,8 @@ function openLiveAfterPayment() {
     "Allow camera and microphone access to continue."
   );
 }
- /* CAMERA PERMISSION */
 
+/* CAMERA PERMISSION */
 async function requestCameraPermission() {
 
   permissionButton.disabled = true;
@@ -1309,17 +1278,14 @@ async function requestCameraPermission() {
       "Camera access was not granted. Tap CONTINUE to watch the live video.";
 
     permissionButton.onclick = function() {
-
       hideVideoOverlay();
       startLiveVideo();
       startLiveChat();
-
     };
   }
 }
 
 /* VIDEO OVERLAY */
-
 function showVideoOverlay(title, text) {
 
   videoOverlay.classList.remove("hidden");
@@ -1338,7 +1304,6 @@ function hideVideoOverlay() {
 }
 
 /* START VIDEO */
-
 function startLiveVideo() {
 
   videoError.classList.add("hidden");
@@ -1386,7 +1351,6 @@ function startLiveVideo() {
 }
 
 /* VIDEO ENDED */
-
 liveVideo.addEventListener("ended", function() {
 
   liveVideo.pause();
@@ -1402,7 +1366,6 @@ liveVideo.addEventListener("ended", function() {
 });
 
 /* VIDEO ERROR */
-
 liveVideo.addEventListener("error", function() {
 
   if (liveStarted) {
@@ -1412,86 +1375,43 @@ liveVideo.addEventListener("error", function() {
 });
 
 /* NETWORK ERROR */
-
 function showNetworkError() {
 
   videoError.classList.remove("hidden");
 
   videoError.innerHTML = `
-
     <div style="width:100%;text-align:center;">
-
-      <div style="
-        font-size:17px;
-        font-weight:900;
-        margin-bottom:6px;
-      ">
+      <div style="font-size:17px;font-weight:900;margin-bottom:6px;">
         ⚠️ Network Error
       </div>
-
-      <div style="
-        color:#999;
-        font-size:12px;
-        margin-bottom:12px;
-      ">
+      <div style="color:#999;font-size:12px;margin-bottom:12px;">
         The live video connection was interrupted.
       </div>
-
-      <button onclick="reloadLivePage()">
-        RELOAD PAGE
-      </button>
-
+      <button onclick="reloadLivePage()">RELOAD PAGE</button>
     </div>
-
   `;
 }
 
 /* RELOAD VIDEO */
-
 function reloadLivePage() {
 
   videoError.innerHTML = `
-
     <div style="width:100%;text-align:center;">
-
-      <div style="
-        width:32px;
-        height:32px;
-        margin:0 auto 12px;
-        border:3px solid #333;
-        border-top-color:#fff;
-        border-radius:50%;
-        animation:spin .8s linear infinite;
-      "></div>
-
-      <div style="font-size:17px;font-weight:900;">
-        Reloading...
-      </div>
-
-      <div style="color:#999;font-size:12px;margin-top:6px;">
-        Please wait...
-      </div>
-
+      <div style="width:32px;height:32px;margin:0 auto 12px;border:3px solid #333;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;"></div>
+      <div style="font-size:17px;font-weight:900;">Reloading...</div>
+      <div style="color:#999;font-size:12px;margin-top:6px;">Please wait...</div>
     </div>
-
   `;
 
   setTimeout(function() {
 
     videoError.innerHTML = `
-
       <div style="width:100%;text-align:center;">
-
-        <div style="font-size:20px;font-weight:900;">
-          ❌ Error
-        </div>
-
+        <div style="font-size:20px;font-weight:900;">❌ Error</div>
         <div style="color:#999;font-size:12px;margin-top:7px;">
           Unable to reload the live video.
         </div>
-
       </div>
-
     `;
 
     setTimeout(function() {
@@ -1502,7 +1422,6 @@ function reloadLivePage() {
 }
 
 /* RETURN TO PACKAGES */
-
 function returnToPackages() {
 
   if (videoEndedTimer) {
@@ -1511,11 +1430,9 @@ function returnToPackages() {
   }
 
   try {
-
     liveVideo.pause();
     liveVideo.removeAttribute("src");
     liveVideo.load();
-
   } catch (error) {}
 
   if (chatTimer) {
@@ -1537,9 +1454,7 @@ function returnToPackages() {
   statusAttempts = 0;
 
   promptButton.disabled = false;
-
-  promptButton.textContent =
-    "💳 SEND M-PESA PROMPT";
+  promptButton.textContent = "💳 SEND M-PESA PROMPT";
 
   selectedValue.textContent =
     selectedPackageLabel + " — KSh " + selectedPrice;
@@ -1551,63 +1466,36 @@ function returnToPackages() {
 }
 
 /* CHAT DATA */
-
 const chatNames = [
-  "Sarah",
-  "Linda",
-  "Aisha",
-  "Mercy",
-  "Becky",
-  "Dorry",
-  "Jane",
-  "Grace",
-  "Ann",
-  "Lucy",
-  "Nelly",
-  "Maya"
+  "Sarah","Linda","Aisha","Mercy","Becky","Dorry",
+  "Jane","Grace","Ann","Lucy","Nelly","Maya"
 ];
 
 const chatMessages = [
-  "Hi ❤️",
-  "Hello everyone",
-  "So nice here 😍",
-  "Hi there",
-  "You look amazing",
-  "Hello 👋",
-  "Anyone online?",
-  "This is live 🔥",
-  "Hey ❤️",
-  "Nice to meet you",
-  "Wow 😍",
-  "Hello beautiful"
+  "Hi ❤️","Hello everyone","So nice here 😍",
+  "Hi there","You look amazing","Hello 👋",
+  "Anyone online?","This is live 🔥","Hey ❤️",
+  "Nice to meet you","Wow 😍","Hello beautiful"
 ];
 
 function randomItem(array) {
-
-  return array[
-    Math.floor(Math.random() * array.length)
-  ];
-
+  return array[Math.floor(Math.random() * array.length)];
 }
 
 function escapeHTML(text) {
 
   const div = document.createElement("div");
-
   div.textContent = text;
-
   return div.innerHTML;
 }
 
 /* CREATE CHAT MESSAGE */
-
 function createChatMessage() {
 
   const name = randomItem(chatNames);
   const message = randomItem(chatMessages);
 
   const div = document.createElement("div");
-
   div.className = "chat-message";
 
   div.innerHTML =
@@ -1622,7 +1510,6 @@ function createChatMessage() {
 }
 
 /* ADD CHAT MESSAGE */
-
 function addChatMessage() {
 
   const left = document.getElementById("leftChatMessages");
@@ -1643,7 +1530,6 @@ function addChatMessage() {
 }
 
 /* START CHAT */
-
 function startLiveChat() {
 
   if (chatTimer) {
@@ -1653,16 +1539,13 @@ function startLiveChat() {
   addChatMessage();
 
   chatTimer = setInterval(function() {
-
     if (liveStarted) {
       addChatMessage();
     }
-
   }, 2800);
 }
 
 /* CENTER CHAT */
-
 function sendCenterMessage() {
 
   const input = document.getElementById("centerChatInput");
@@ -1678,7 +1561,6 @@ function sendCenterMessage() {
   if (!left) return;
 
   const div = document.createElement("div");
-
   div.className = "chat-message";
 
   div.innerHTML =
@@ -1694,28 +1576,22 @@ function sendCenterMessage() {
   }
 
   left.scrollTop = left.scrollHeight;
-
   input.value = "";
 }
 
 /* CENTER CHAT ENTER */
-
 const centerInput = document.getElementById("centerChatInput");
 
 if (centerInput) {
-
   centerInput.addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
       event.preventDefault();
       sendCenterMessage();
     }
-
   });
 }
 
 /* PHONE INPUT */
-
 phoneInput.addEventListener("input", function() {
 
   let value = this.value.replace(/\D/g, "");
@@ -1725,22 +1601,18 @@ phoneInput.addEventListener("input", function() {
   }
 
   this.value = value;
-
 });
 
 /* PHONE ENTER KEY */
-
 phoneInput.addEventListener("keydown", function(event) {
 
   if (event.key === "Enter") {
     event.preventDefault();
     sendMpesaPrompt();
   }
-
 });
 
 /* CLEANUP */
-
 window.addEventListener("beforeunload", function() {
 
   stopStatusCheck();
@@ -1756,28 +1628,20 @@ window.addEventListener("beforeunload", function() {
   }
 
   if (permissionStream) {
-
-    permissionStream
-      .getTracks()
-      .forEach(function(track) {
-        track.stop();
-      });
-
+    permissionStream.getTracks().forEach(function(track) {
+      track.stop();
+    });
     permissionStream = null;
   }
 
   if (liveVideo) {
-
     try {
       liveVideo.pause();
     } catch (error) {}
-
   }
-
 });
 
 /* VISIBILITY */
-
 document.addEventListener("visibilitychange", function() {
 
   if (document.hidden) {
@@ -1801,14 +1665,11 @@ document.addEventListener("visibilitychange", function() {
       if (promise && promise.catch) {
         promise.catch(function() {});
       }
-
     }
   }
-
 });
 
 /* INITIAL PACKAGE */
-
 document.addEventListener("DOMContentLoaded", function() {
 
   const firstPackage = document.querySelector(".package");
