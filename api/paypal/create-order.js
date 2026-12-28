@@ -1,24 +1,28 @@
 
-const PAYPAL_API = "https://api-m.sandbox.paypal.com";
+const PAYPAL_API = "https://api-m.paypal.com";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Method not allowed"
-    });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   const clientId = process.env.PAYPAL_CLIENT_ID;
   const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
+  const amount = process.env.PAYPAL_AMOUNT_USD;
 
-  if (!clientId || !clientSecret) {
+  if (!clientId || !clientSecret || !amount) {
     return res.status(500).json({
-      error: "PayPal credentials are missing"
+      error: "PayPal configuration is incomplete"
+    });
+  }
+
+  if (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) {
+    return res.status(500).json({
+      error: "Invalid payment amount"
     });
   }
 
   try {
-    // Get PayPal access token
     const auth = Buffer.from(
       `${clientId}:${clientSecret}`
     ).toString("base64");
@@ -39,11 +43,10 @@ export default async function handler(req, res) {
 
     if (!tokenResponse.ok) {
       return res.status(502).json({
-        error: "Could not authenticate with PayPal"
+        error: "PayPal authentication failed"
       });
     }
 
-    // Create fixed demo order
     const orderResponse = await fetch(
       `${PAYPAL_API}/v2/checkout/orders`,
       {
@@ -54,15 +57,13 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           intent: "CAPTURE",
-          purchase_units: [
-            {
-              description: "Software subscription demo",
-              amount: {
-                currency_code: "USD",
-                value: "1.00"
-              }
+          purchase_units: [{
+            description: "Mautamu Data - 1-minute access",
+            amount: {
+              currency_code: "USD",
+              value: amount
             }
-          ]
+          }]
         })
       }
     );
@@ -71,15 +72,17 @@ export default async function handler(req, res) {
 
     if (!orderResponse.ok) {
       return res.status(502).json({
-        error: "Could not create PayPal order"
+        error: "PayPal could not create the order"
       });
     }
 
-    return res.status(200).json(orderData);
+    return res.status(200).json({
+      id: orderData.id
+    });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Server error while creating PayPal order"
+      error: "Server error creating PayPal order"
     });
   }
 }
