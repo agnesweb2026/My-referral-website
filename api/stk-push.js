@@ -115,7 +115,7 @@ module.exports = async function handler(req, res) {
     399,
     153,
     197,
-    96
+    77
     
   ];
 
